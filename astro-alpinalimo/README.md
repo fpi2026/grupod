@@ -1,46 +1,59 @@
-# Astro Starter Kit: Basics
+# FORMA
 
-```sh
-npm create astro@latest -- --template basics
+FORMA is a free, bilingual Astro template for construction and renovation businesses. It includes an English homepage at `/`, a Polish homepage at `/pl/`, reusable sections, responsive image handling, and a contact form demo that does not send data.
+
+The public package uses neutral SVG image placeholders. Photography from the development demo is not included. Use **Use this template** on GitHub to start your own repository, or download the source ZIP from the **Code** menu.
+
+Live demo: https://webscale-forma.vercel.app/
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FWiktorkulas51%2Fforma-astro-template&project-name=forma-astro-template&repository-name=forma-astro-template)
+
+More templates for local businesses: [WebScale Astro templates](https://webscale.pl/en/astro-templates/?utm_source=github&utm_medium=readme&utm_campaign=forma-free).
+
+## Animated versions on onepaste
+
+[![onepaste: animated websites with copy-paste prompts](https://raw.githubusercontent.com/Wiktorkulas51/webscale-templates/master/assets/onepaste/onepaste-preview.gif)](https://onepaste.dev/?utm_source=github&utm_medium=referral&utm_campaign=forma-astro-template)
+
+Want these designs with scroll animations, micro-interactions and copy-paste prompts to rebuild them with AI (Lovable, v0, Bolt, Claude, Cursor)? We're developing them further at [onepaste](https://onepaste.dev/?utm_source=github&utm_medium=referral&utm_campaign=forma-astro-template). Some templates are free.
+
+## Need help adapting FORMA?
+
+Need help adapting this template for your business? [Work with WebScale](https://webscale.pl/?utm_source=github&utm_medium=readme&utm_campaign=forma-free) for custom design, development and implementation support.
+
+## Start
+
+Requirements: Node.js 22.12 or newer.
+
+```bash
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Astro serves the site at `http://localhost:4345`. To create a static production build, run:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm run build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+The output is written to `dist/`. See the [deployment guide](docs/guides/deployment.md) before publishing a customized site.
 
-## 🧞 Commands
+## Customize
 
-All commands are run from the root of the project, from a terminal:
+Start with the [customization guide](docs/guides/customization.md) and [content guide](docs/guides/content.md). Site details, navigation, SEO and homepage sections are stored in `src/data/`. Theme tokens are defined in `design/default.md`; run `npm run design:sync` after changing them.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+All business details, project descriptions and testimonials in the demo are fictional examples. Replace them with verified information and images you have permission to use. The contact form only validates locally and displays a demo confirmation. Connect and test a service before collecting inquiries.
 
-## 👀 Want to learn more?
+## More WebScale templates
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+WebScale publishes more templates for local businesses in its [Astro template catalog](https://webscale.pl/en/astro-templates/?utm_source=github&utm_medium=readme&utm_campaign=forma-free), with source code included. Each template can be adapted to your brand, content and sections. [Need it set up for your business?](https://webscale.pl/en/quote/?utm_source=github&utm_medium=readme&utm_campaign=forma-free)
+
+## License
+
+The source code and included FORMA demo graphics are available under the MIT License. You may use the template in commercial projects and redistribute it, provided you include the copyright and permission notice. Third-party components and fonts retain their own licenses. See [LICENSE.md](LICENSE.md) and [asset and license notes](docs/assets-and-licenses.md) for the full boundary.
+
+## Checks
+
+```bash
+npm run ai:check
+npm run build
+```
