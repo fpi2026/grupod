@@ -1,24 +1,24 @@
 {
-  "eyebrow": "Jak pracujemy",
-  "title": "Od pierwszej rozmowy\ndo gotowej przestrzeni.",
-  "description": "Kolejne kroki porządkują współpracę od rozmowy o potrzebach po końcowe detale.",
+  "eyebrow": "Cómo trabajamos",
+  "title": "De la primera conversación\na un espacio terminado.",
+  "description": "Cada paso ordena la colaboración desde entender tus necesidades hasta los últimos detalles.",
   "steps": [
     {
-      "title": "Rozmowa i potrzeby",
-      "description": "Poznajemy założenia projektu, przestrzeń i oczekiwania."
+      "title": "Conversación y necesidades",
+      "description": "Conocemos las bases del proyecto, el espacio y tus expectativas."
     },
     {
-      "title": "Zakres i wycena",
-      "description": "Ustalamy, co obejmują prace i jak podzielić je na etapy."
+      "title": "Alcance y presupuesto",
+      "description": "Definimos qué incluyen los trabajos y cómo dividirlos por etapas."
     },
     {
-      "title": "Prace i kontakt",
-      "description": "Realizacja przebiega według uzgodnionego zakresu i bieżących ustaleń."
+      "title": "Obra y seguimiento",
+      "description": "La ejecución avanza según el alcance acordado y los acuerdos en curso."
     },
     {
-      "title": "Odbiór i detale",
-      "description": "Na koniec omawiamy wykonane prace i ostatnie elementy."
+      "title": "Entrega y detalles",
+      "description": "Al final revisamos los trabajos realizados y los últimos elementos."
     }
   ],
-  "cta": "Opisz swój projekt"
+  "cta": "Describe tu proyecto"
 }

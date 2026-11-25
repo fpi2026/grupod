@@ -1,19 +1,19 @@
 {
   "items": [
-    { "label": "Usługi", "href": "/#uslugi" },
-    { "label": "Realizacje", "href": "/#realizacje" },
-    { "label": "O firmie", "href": "/#dlaczego-my" }
+    { "label": "Servicios", "href": "/#servicios" },
+    { "label": "Proyectos", "href": "/#proyectos" },
+    { "label": "Sobre nosotros", "href": "/#por-que-nosotros" }
   ],
   "cta": {
-    "label": "Kontakt",
-    "href": "/#kontakt",
-    "hoverLabel": "Porozmawiajmy"
+    "label": "Contacto",
+    "href": "/#contacto",
+    "hoverLabel": "Hablemos"
   },
   "aria": {
-    "menuOpen": "Otwórz menu nawigacji",
-    "menuClose": "Zamknij menu nawigacji",
-    "menuExpand": "Rozwiń podmenu",
-    "navMain": "Menu główne",
-    "drawer": "Menu nawigacji"
+    "menuOpen": "Abrir menú de navegación",
+    "menuClose": "Cerrar menú de navegación",
+    "menuExpand": "Expandir submenú",
+    "navMain": "Menú principal",
+    "drawer": "Menú de navegación"
   }
 }

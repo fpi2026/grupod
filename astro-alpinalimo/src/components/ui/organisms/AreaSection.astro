@@ -40,17 +40,17 @@ const mapUrl = getOpenStreetMapUrl(area.location, mapZoom);
           <Text class="area-description">{copy.description}</Text>
           {isNewVariant && showAreaDetails && (
             <div class="area-location">
-              <Text class="area-location-label">{locale === 'en' ? english.area.locationLabel : 'Przykładowa lokalizacja'}</Text>
+              <Text class="area-location-label">{locale === 'en' ? english.area.locationLabel : 'Ubicación de ejemplo'}</Text>
               <Text class="area-location-address">{area.location.label}</Text>
-              <a href={mapUrl} target="_blank" rel="noreferrer">{locale === 'en' ? english.area.openMap : 'Otwórz mapę OpenStreetMap'}</a>
+              <a href={mapUrl} target="_blank" rel="noreferrer">{locale === 'en' ? english.area.openMap : 'Abrir mapa en OpenStreetMap'}</a>
             </div>
           )}
           {showAreaDetails && (
-            <ul class="area-scopes" aria-label={locale === 'en' ? english.area.scopesLabel : 'Rodzaje obsługiwanych inwestycji'}>
+            <ul class="area-scopes" aria-label={locale === 'en' ? english.area.scopesLabel : 'Tipos de proyectos atendidos'}>
               {(locale === 'en' ? english.area.scopes : area.scopes).map((scope) => <li>{scope}</li>)}
             </ul>
           )}
-          <Button href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'} variant={ctaVariant} class="area-cta">
+          <Button href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'} variant={ctaVariant} class="area-cta">
             {copy.cta}
             <span slot="icon-right" class="arrow-loop--inline arrow-loop--r" aria-hidden="true"><span class="arrow-loop-out"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -66,9 +66,9 @@ const mapUrl = getOpenStreetMapUrl(area.location, mapZoom);
           <figure class="area-map">
             <iframe class="area-map-frame" src={mapSrc} title={locale === 'en' ? english.area.mapTitle : mapTitle} loading="lazy"></iframe>
             <figcaption>
-              <span>{locale === 'en' ? `${english.area.locationLabel}: ${area.location.label}` : `Przykładowa lokalizacja: ${area.location.label}`}</span>
-              <a href={mapUrl} target="_blank" rel="noreferrer">{locale === 'en' ? english.area.openMap : 'Otwórz mapę OpenStreetMap'}</a>
-              <span class="area-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> {locale === 'en' ? english.area.attribution : 'contributors'}</span>
+              <span>{locale === 'en' ? `${english.area.locationLabel}: ${area.location.label}` : `Ubicación de ejemplo: ${area.location.label}`}</span>
+              <a href={mapUrl} target="_blank" rel="noreferrer">{locale === 'en' ? english.area.openMap : 'Abrir mapa en OpenStreetMap'}</a>
+              <span class="area-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> {locale === 'en' ? english.area.attribution : 'colaboradores'}</span>
             </figcaption>
           </figure>
         )}

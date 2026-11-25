@@ -1,13 +1,13 @@
 {
-  "eyebrow": "Budowa, remonty i wykończenia",
-  "title": "Dom zaczyna się od dobrego wykonania.",
-  "description": "Od prac budowlanych po wykończenie wnętrz. Zakres współpracy dopasowuje się do projektu.",
+  "eyebrow": "Construcción, reformas y acabados",
+  "title": "Un hogar empieza con una buena ejecución.",
+  "description": "Desde obra civil hasta acabados interiores. El alcance de la colaboración se adapta a cada proyecto.",
   "primaryCta": {
-    "label": "Porozmawiajmy o projekcie",
-    "href": "/#kontakt"
+    "label": "Hablemos del proyecto",
+    "href": "/#contacto"
   },
   "secondaryCta": {
-    "label": "Zobacz realizacje",
-    "href": "/#realizacje"
+    "label": "Ver proyectos",
+    "href": "/#proyectos"
   }
 }

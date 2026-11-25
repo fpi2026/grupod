@@ -20,9 +20,9 @@ const refinement = Astro.props.refinement ?? (hasExplicitVariant ? undefined : '
     <div class:list={['testimonials-layout', variant !== 'original' && `testimonials-layout--${variant}`, refinement && `testimonials-refinement--${refinement}`]}>
       <header class="testimonials-heading">
         <Heading level={2} variant="section-heading-xl" class="testimonials-title text-[clamp(2.25rem,8vw,2.75rem)] leading-[0.98] tracking-[-0.05em] md:text-[clamp(3rem,4vw,4rem)] md:leading-[0.96]">
-          {variant === 'original' ? copy.title : locale === 'en' ? english.testimonials.introTitle : 'Dobra współpraca zostaje w pamięci.'}
+          {variant === 'original' ? copy.title : locale === 'en' ? english.testimonials.introTitle : 'Una buena colaboración se queda en la memoria.'}
         </Heading>
-        <Text class="testimonials-intro">{variant === 'original' ? copy.description : locale === 'en' ? english.testimonials.intro : 'Najwięcej mówią doświadczenia z konkretnych prac. Tak może wyglądać miejsce na opinie Państwa klientów.'}</Text>
+        <Text class="testimonials-intro">{variant === 'original' ? copy.description : locale === 'en' ? english.testimonials.intro : 'Lo que más habla son las experiencias de obras concretas. Así puede verse el espacio para las opiniones de tus clientes.'}</Text>
       </header>
 
       {variant === 'original' ? (

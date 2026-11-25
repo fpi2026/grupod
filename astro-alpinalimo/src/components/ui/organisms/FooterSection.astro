@@ -11,24 +11,24 @@ interface Props {
 
 const { variant = 'original', locale = 'en' } = Astro.props;
 const links = [
-  { label: locale === 'en' ? 'Services' : 'Usługi', href: locale === 'en' ? '/#uslugi' : '/pl/#uslugi' },
-  { label: locale === 'en' ? 'Projects' : 'Realizacje', href: locale === 'en' ? '/#realizacje' : '/pl/#realizacje' },
-  { label: locale === 'en' ? 'Contact' : 'Kontakt', href: locale === 'en' ? '/#kontakt' : '/pl/#kontakt' },
-  ...(variant !== 'original' ? [{ label: locale === 'en' ? 'Working together' : 'Współpraca', href: locale === 'en' ? '/#dlaczego-my' : '/pl/#dlaczego-my' }, { label: locale === 'en' ? 'Questions and answers' : 'Pytania i odpowiedzi', href: locale === 'en' ? '/#faq' : '/pl/#faq' }] : []),
+  { label: locale === 'en' ? 'Services' : 'Servicios', href: locale === 'en' ? '/#services' : '/es/#servicios' },
+  { label: locale === 'en' ? 'Projects' : 'Proyectos', href: locale === 'en' ? '/#projects' : '/es/#proyectos' },
+  { label: locale === 'en' ? 'Contact' : 'Contacto', href: locale === 'en' ? '/#contact' : '/es/#contacto' },
+  ...(variant !== 'original' ? [{ label: locale === 'en' ? 'Working together' : 'Colaboración', href: locale === 'en' ? '/#why-us' : '/es/#por-que-nosotros' }, { label: locale === 'en' ? 'Questions and answers' : 'Preguntas y respuestas', href: locale === 'en' ? '/#faq' : '/es/#faq' }] : []),
 ];
 ---
 
 <footer class:list={['footer', `footer--${variant}`]}>
   <Container>
-    {variant !== 'original' && <div class="footer-intro"><p>{locale === 'en' ? english.footer.intro : <>Od pomysłu do miejsca,<br />w którym dobrze się żyje.</>}</p><a href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'}>{locale === 'en' ? english.footer.cta : 'Porozmawiajmy o projekcie'} <span class="arrow-loop--inline" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a></div>}
+    {variant !== 'original' && <div class="footer-intro"><p>{locale === 'en' ? english.footer.intro : <>De la idea a un lugar<br />en el que da gusto vivir.</>}</p><a href={locale === 'en' ? '/#contact' : '/es/#contacto'}>{locale === 'en' ? english.footer.cta : 'Hablemos del proyecto'} <span class="arrow-loop--inline" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a></div>}
     <div class="footer-inner">
-      <a class="footer-wordmark" href={locale === 'en' ? '/#top' : '/pl/#top'} aria-label={locale === 'en' ? english.nav.home : 'FORMA, początek strony'}>
+      <a class="footer-wordmark" href={locale === 'en' ? '/#top' : '/es/#top'} aria-label={locale === 'en' ? english.nav.home : 'FORMA, inicio de la página'}>
         <img src={company.branding.logoImage} alt="FORMA" width="768" height="146" loading="lazy" decoding="async" />
       </a>
-      <nav aria-label={locale === 'en' ? english.footer.aria : 'Stopka'}>
+      <nav aria-label={locale === 'en' ? english.footer.aria : 'Pie de página'}>
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
-      <a class="footer-note footer-credit" href={footerData.attribution.href} target="_blank" rel="noopener noreferrer" aria-label={footerData.attribution.label}>{locale === 'en' ? footerData.attribution.prefix : 'Szablon: '}{footerData.attribution.linkLabel}</a>
+      <a class="footer-note footer-credit" href={footerData.attribution.href} target="_blank" rel="noopener noreferrer" aria-label={footerData.attribution.label}>{locale === 'en' ? footerData.attribution.prefix : 'Plantilla: '}{footerData.attribution.linkLabel}</a>
     </div>
   </Container>
 </footer>

@@ -12,7 +12,7 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
 ---
 
 <header class="navbar relative mx-auto flex min-h-[4.5rem] w-[calc(100%_-_2rem)] max-w-[88rem] items-center justify-between gap-2 rounded-3xl border border-[color-mix(in_srgb,var(--color-brand-dark)_6%,transparent)] bg-surface px-[0.65rem] py-2 pl-6 text-brand-dark shadow-[var(--ui-elevation-soft)] md:gap-6 md:pl-7" data-navbar>
-  <a href={locale === 'en' ? '/' : '/pl/'} class="wordmark" aria-label={navigation?.home ?? 'FORMA, strona główna'}>
+  <a href={locale === 'en' ? '/' : '/es/'} class="wordmark" aria-label={navigation?.home ?? 'FORMA, strona główna'}>
     <img src={company.branding.logoImage} alt="FORMA" width="768" height="146" decoding="async" />
   </a>
 
@@ -22,9 +22,9 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
 
   <nav class="language-switch" aria-label={navigation?.languageLabel ?? 'Wybór języka'}>
     <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-    <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'pl')} lang="pl" aria-current={locale === 'pl' ? 'page' : undefined}>PL</a>
+    <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'es')} lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
   </nav>
-  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
 
   <button
     type="button"
@@ -41,7 +41,7 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
   <div class="mobile-menu" id={menuId} hidden>
     <nav aria-label={navigation?.navLabel ?? headerData.aria.navMain}>
       {links.map((item) => <a href={item.href} class="text-sm font-medium leading-none tracking-[-0.01em]">{item.label}</a>)}
-      <a class="mobile-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+      <a class="mobile-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
     </nav>
   </div>
 </header>

@@ -1,18 +1,18 @@
 {
-  "eyebrow": "Nasze usługi",
-  "title": "Budujemy przestrzenie,\nw których dobrze się żyje.",
+  "eyebrow": "Nuestros servicios",
+  "title": "Construimos espacios\nen los que da gusto vivir.",
   "items": [
     {
-      "title": "Budowa domów",
-      "description": "Zakres prac budowlanych dopasowany do etapu i założeń konkretnego projektu."
+      "title": "Construcción de viviendas",
+      "description": "Alcance de obra adaptado a la fase y a los objetivos de cada proyecto."
     },
     {
-      "title": "Remonty",
-      "description": "Prace, które pomagają zmienić układ i odświeżyć dom lub mieszkanie."
+      "title": "Reformas",
+      "description": "Trabajos que ayudan a redistribuir y renovar una casa o un departamento."
     },
     {
-      "title": "Wykończenia wnętrz",
-      "description": "Ściany, podłogi i detale, które składają się na gotową przestrzeń."
+      "title": "Acabados interiores",
+      "description": "Muros, suelos y detalles que conforman un espacio terminado."
     }
   ]
 }

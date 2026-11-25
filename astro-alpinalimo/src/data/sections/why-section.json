@@ -1,6 +1,6 @@
 {
-  "eyebrow": "Dlaczego warto",
-  "title": "Dobry efekt zaczyna się\nod dobrej współpracy.",
+  "eyebrow": "Por qué elegirnos",
+  "title": "Un buen resultado empieza\ncon una buena colaboración.",
   "image": "/assets/placeholders/image-landscape.svg",
   "imageAlt": "Demo image placeholder",
   "gallery": [
@@ -11,20 +11,20 @@
   ],
   "items": [
     {
-      "title": "Jasny zakres prac",
-      "description": "Przed wyceną porządkujemy, co obejmuje projekt i jakie są kolejne kroki."
+      "title": "Alcance de obra claro",
+      "description": "Antes de cotizar, ordenamos qué incluye el proyecto y cuáles son los siguientes pasos."
     },
     {
-      "title": "Kontakt na każdym etapie",
-      "description": "Ustalenia i decyzje omawiamy wspólnie w trakcie realizacji."
+      "title": "Contacto en cada etapa",
+      "description": "Los acuerdos y decisiones los conversamos juntos durante la ejecución."
     },
     {
-      "title": "Rozwiązania do projektu",
-      "description": "Zakres i materiały dopasowujemy do potrzeb przestrzeni."
+      "title": "Soluciones a medida del proyecto",
+      "description": "Adaptamos el alcance y los materiales a las necesidades del espacio."
     },
     {
-      "title": "Uwaga na detale",
-      "description": "Wykończenie omawiamy na podstawie konkretnych materiałów i przykładów."
+      "title": "Atención a los detalles",
+      "description": "Los acabados los definimos a partir de materiales y ejemplos concretos."
     }
   ]
 }

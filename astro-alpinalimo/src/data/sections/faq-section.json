@@ -1,12 +1,30 @@
 {
-  "title": "Dobrze wiedzieć,\nzanim zaczniemy.",
-  "description": "Kilka odpowiedzi, które ułatwią przygotowanie się do pierwszej rozmowy.",
+  "title": "Bueno saberlo,\nantes de empezar.",
+  "description": "Algunas respuestas que te ayudarán a prepararte para la primera conversación.",
   "items": [
-    { "question": "Jak przygotować się do pierwszej rozmowy?", "answer": "Wystarczy krótko opisać planowane prace, lokalizację i oczekiwany termin. Zdjęcia lub projekt mogą pomóc, ale nie są konieczne na początek." },
-    { "question": "Od czego zależy wycena?", "answer": "Zakres i koszt zależą między innymi od rodzaju prac, stanu nieruchomości, użytych materiałów oraz szczegółów projektu. Konkretne ustalenia wymagają poznania zakresu." },
-    { "question": "Czy można zlecić część prac?", "answer": "Zakres współpracy można omówić indywidualnie. Podczas rozmowy ustalimy, które prace mają zostać wykonane i jak połączą się z pozostałymi etapami." },
-    { "question": "Kto wybiera materiały?", "answer": "Wybór materiałów omawiamy wspólnie, z uwzględnieniem założeń projektu, preferencji i dostępnych rozwiązań." },
-    { "question": "Jak ustala się termin?", "answer": "Termin można określić po poznaniu zakresu oraz dostępności potrzebnych materiałów i wykonawców. Warto poruszyć tę kwestię już podczas pierwszej rozmowy." },
-    { "question": "Czy realizowane są prace poza miastem?", "answer": "Możliwość realizacji zależy od konkretnej lokalizacji i zakresu prac. Najlepiej podać miejscowość w wiadomości, aby omówić tę kwestię indywidualnie." }
+    {
+      "question": "¿Cómo prepararse para la primera conversación?",
+      "answer": "Basta con describir brevemente las obras previstas, la ubicación y el plazo deseado. Las fotos o el proyecto pueden ayudar, pero no son indispensables al principio."
+    },
+    {
+      "question": "¿De qué depende el presupuesto?",
+      "answer": "El alcance y el costo dependen, entre otros factores, del tipo de trabajo, el estado del inmueble, los materiales utilizados y los detalles del proyecto. Para concretar cifras es necesario conocer el alcance."
+    },
+    {
+      "question": "¿Se puede encargar solo una parte de los trabajos?",
+      "answer": "El alcance de la colaboración puede acordarse de forma individual. Durante la conversación definiremos qué tareas deben realizarse y cómo se integran con las demás etapas."
+    },
+    {
+      "question": "¿Quién elige los materiales?",
+      "answer": "La elección de los materiales la definimos juntos, teniendo en cuenta los requisitos del proyecto, tus preferencias y las opciones disponibles."
+    },
+    {
+      "question": "¿Cómo se acuerda el plazo?",
+      "answer": "El plazo puede definirse una vez conocido el alcance y la disponibilidad de los materiales y equipos necesarios. Conviene abordar este tema desde la primera conversación."
+    },
+    {
+      "question": "¿Se realizan trabajos fuera de la ciudad?",
+      "answer": "La posibilidad de ejecución depende de la ubicación concreta y del alcance de los trabajos. Lo mejor es indicar la localidad en el mensaje para evaluarlo de forma individual."
+    }
   ]
 }

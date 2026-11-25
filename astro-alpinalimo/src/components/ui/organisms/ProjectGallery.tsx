@@ -3,7 +3,7 @@ import MorphGallery from '../molecules/MorphGallery';
 import { getResponsiveImageSrcSet } from '@utils/responsive-image';
 
 type Project = { image: string; alt: string; category: string; title: string; description: string };
-type Props = { projects: { title: string; description: string; items: Project[] }; mode?: 'morph' | 'editorial'; refined?: boolean; selectionLabel?: string; locale?: 'pl' | 'en' };
+type Props = { projects: { title: string; description: string; items: Project[] }; mode?: 'morph' | 'editorial'; refined?: boolean; selectionLabel?: string; locale?: 'es' | 'en' };
 
 export default function ProjectGallery({ projects, mode = 'morph', refined = false, selectionLabel, locale = 'en' }: Props) {
   const [active, setActive] = useState(0);
@@ -16,7 +16,7 @@ export default function ProjectGallery({ projects, mode = 'morph', refined = fal
   const items = projects.items.map((project) => ({ src: project.image, alt: project.alt }));
   const editorial = mode === 'editorial';
   const highlighted = hovered ?? focused ?? active;
-  const resolvedSelectionLabel = selectionLabel ?? (locale === 'en' ? 'Choose a project' : 'Wybierz realizację');
+  const resolvedSelectionLabel = selectionLabel ?? (locale === 'en' ? 'Choose a project' : 'Elige un proyecto');
 
   useLayoutEffect(() => {
     if (editorial) return;
@@ -24,7 +24,7 @@ export default function ProjectGallery({ projects, mode = 'morph', refined = fal
     const button = buttonRefs.current[highlighted];
     if (!selection || !button) return;
 
-    // Jeden wskaźnik wraca do wyboru po opuszczeniu paska i dopasowuje się po zmianie szerokości.
+    // Un único indicador vuelve a la selección al salir de la barra y se ajusta al cambiar el ancho.
     const measure = () => setIndicator({
       left: button.offsetLeft,
       top: button.offsetTop,
@@ -40,7 +40,7 @@ export default function ProjectGallery({ projects, mode = 'morph', refined = fal
   return (
     <div className={`gallery gallery--${mode}${refined ? ' gallery--refined' : ''}`}>
       <div className="gallery-photo">
-        {/* Zdjęcie zostaje widoczne także przed hydracją i przy braku WebGL. */}
+        {/* La imagen permanece visible también antes de la hidratación y sin WebGL. */}
         <img className="gallery-poster" src={current.image} srcSet={getResponsiveImageSrcSet(current.image, 1600)} sizes="(max-width: 900px) 100vw, 65vw" alt="" width={1600} height={1067} loading="lazy" decoding="async" />
         <MorphGallery
           items={items}
@@ -52,12 +52,12 @@ export default function ProjectGallery({ projects, mode = 'morph', refined = fal
           duration={1200}
           drift={0.08}
           className="gallery-renderer"
-          accessibilityLabel={locale === 'en' ? 'Project gallery' : 'Galeria realizacji'}
-          previousLabel={locale === 'en' ? 'Previous photo' : 'Poprzednie zdjęcie'}
-          nextLabel={locale === 'en' ? 'Next photo' : 'Następne zdjęcie'}
+          accessibilityLabel={locale === 'en' ? 'Project gallery' : 'Galería de proyectos'}
+          previousLabel={locale === 'en' ? 'Previous photo' : 'Foto anterior'}
+          nextLabel={locale === 'en' ? 'Next photo' : 'Siguiente foto'}
           showItemLabel={(item, index) => locale === 'en'
             ? `Show ${item.alt || `photo ${index + 1}`}`
-            : item.alt ? `Pokaż ${item.alt}` : `Pokaż zdjęcie ${index + 1}`}
+            : item.alt ? `Mostrar ${item.alt}` : `Mostrar foto ${index + 1}`}
         />
       </div>
       {!editorial && (

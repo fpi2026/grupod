@@ -61,7 +61,7 @@ const localizedProjects = copy.items.map((item, index) => ({ ...projects.items[i
       </>
     )}
 
-    <Button href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'} variant="ghost" class="projects-cta">
+    <Button href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'} variant="ghost" class="projects-cta">
       {locale === 'en' ? english.projects.cta : projects.cta}
       <span slot="icon-right" class="arrow-loop--inline arrow-loop--r" aria-hidden="true"><span class="arrow-loop-out"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />

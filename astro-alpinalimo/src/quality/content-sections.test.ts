@@ -62,11 +62,11 @@ describe.skipIf(!hasBuild)('shared content sections rendered output', () => {
 
   it('renders the default privacy page in English and the localized route in Polish', () => {
     const englishPage = load(fs.readFileSync(getRenderedRoute('privacy-policy'), 'utf8'));
-    const polishPage = load(fs.readFileSync(getRenderedRoute('pl/privacy-policy'), 'utf8'));
+    const polishPage = load(fs.readFileSync(getRenderedRoute('es/privacy-policy'), 'utf8'));
 
     expect(englishPage('html').attr('lang')).toBe('en');
     expect(englishPage('body').text()).toContain('Privacy in the demo version.');
-    expect(polishPage('html').attr('lang')).toBe('pl');
-    expect(polishPage('body').text()).toContain('Prywatność w wersji demo.');
+    expect(polishPage('html').attr('lang')).toBe('es');
+    expect(polishPage('body').text()).toContain('Privacidad en la versión demo.');
   });
 });
