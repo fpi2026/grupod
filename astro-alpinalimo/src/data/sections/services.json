@@ -1,18 +1,18 @@
 {
-  "eyebrow": "Nuestros servicios",
-  "title": "Construimos espacios\nen los que da gusto vivir.",
+  "eyebrow": "Servicios especiales",
+  "title": "Servicios especiales",
   "items": [
     {
-      "title": "Construcción de viviendas",
-      "description": "Alcance de obra adaptado a la fase y a los objetivos de cada proyecto."
+      "title": "Rapel",
+      "description": "Desciende las importantes paredes de roca, sintiendo la adrenalina mientras te acercas al agua."
     },
     {
-      "title": "Reformas",
-      "description": "Trabajos que ayudan a redistribuir y renovar una casa o un departamento."
+      "title": "Actividades",
+      "description": "Las actividades opcionales en El Limo están diseñadas para todos los gustos. Desde caminatas por los bosques nebulosos, hasta emocionantes rutas,  hacer rapel en cascadas. Pueden disfrutar de paisajes majestuosos, observar la fauna local y relajarse al ritmo de la naturaleza."
     },
     {
-      "title": "Acabados interiores",
-      "description": "Muros, suelos y detalles que conforman un espacio terminado."
+      "title": "Caminata al Bosque Nebuloso",
+      "description": "Explora un ecosistema mágico envuelto en niebla, hogar de flora y fauna endémica."
     }
   ]
 }

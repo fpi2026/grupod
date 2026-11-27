@@ -5,13 +5,13 @@ import { english, getLocalePath, type Locale } from '../../../i18n';
 
 const menuId = 'mobile-menu';
 interface Props { locale?: Locale; }
-const { locale = 'en' } = Astro.props;
+const { locale = 'es' } = Astro.props;
 const navigation = locale === 'en' ? english.nav : null;
-const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` : `/pl/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` }));
+const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` : `/es/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` }));
 const ctaLabel = navigation?.cta ?? headerData.cta.label;
 ---
 
-<header class="navbar relative mx-auto flex min-h-[4.5rem] w-[calc(100%_-_2rem)] max-w-[88rem] items-center justify-between gap-2 rounded-3xl border border-[color-mix(in_srgb,var(--color-brand-dark)_6%,transparent)] bg-surface px-[0.65rem] py-2 pl-6 text-brand-dark shadow-[var(--ui-elevation-soft)] md:gap-6 md:pl-7" data-navbar>
+<header class="navbar relative mx-auto flex min-h-[4.5rem] w-[calc(100%_-_2rem)] max-w-[88rem] items-center justify-between gap-2 rounded-3xl border border-[color-mix(in_srgb,var(--color-brand-dark)_8%,transparent)] bg-[var(--color-surface)] px-4 shadow-[var(--ui-elevation-soft)] md:px-6" data-navbar>
   <a href={locale === 'en' ? '/' : '/es/'} class="wordmark" aria-label={navigation?.home ?? 'FORMA, strona główna'}>
     <img src={company.branding.logoImage} alt="FORMA" width="768" height="146" decoding="async" />
   </a>
@@ -20,11 +20,11 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
     {links.map((item) => <a href={item.href} class="text-sm font-medium leading-none tracking-[-0.01em]">{item.label}</a>)}
   </nav>
 
-  <nav class="language-switch" aria-label={navigation?.languageLabel ?? 'Wybór języka'}>
-    <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+  <nav class="language-switch" aria-label={navigation?.languageLabel ?? 'Selección de idioma'}>
     <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'es')} lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+    <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
   </nav>
-  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true">→</span></a>
 
   <button
     type="button"
@@ -41,7 +41,7 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
   <div class="mobile-menu" id={menuId} hidden>
     <nav aria-label={navigation?.navLabel ?? headerData.aria.navMain}>
       {links.map((item) => <a href={item.href} class="text-sm font-medium leading-none tracking-[-0.01em]">{item.label}</a>)}
-      <a class="mobile-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+      <a class="mobile-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
@@ -54,7 +54,7 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
   const setMenuOpen = (open: boolean) => {
     if (!toggle || !menu) return;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? (document.documentElement.lang === 'en' ? 'Close navigation menu' : 'Zamknij menu nawigacji') : (document.documentElement.lang === 'en' ? 'Open navigation menu' : 'Otwórz menu nawigacji'));
+    toggle.setAttribute('aria-label', open ? (document.documentElement.lang === 'en' ? 'Close navigation menu' : 'Cerrar menú de navegación') : (document.documentElement.lang === 'en' ? 'Open navigation menu' : 'Abrir menú de navegación'));
     menu.hidden = !open;
   };
 
@@ -84,12 +84,10 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
     const render = (time: number) => {
       const elapsed = previousTime ? Math.min(time - previousTime, 32) : 16;
       previousTime = time;
-      // Stała czasowa daje podobne, spokojne przejście niezależnie od liczby klatek.
       const progress = 1 - Math.exp(-elapsed / 115);
       current += (target - current) * progress;
 
       if (Math.abs(target - current) < 0.001) current = target;
-
       header.style.setProperty('--nav-scroll-progress', current.toFixed(4));
 
       if (current !== target) {
