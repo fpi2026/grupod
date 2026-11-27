@@ -4,6 +4,11 @@
     { "label": "Proyectos", "href": "/#proyectos" },
     { "label": "Sobre nosotros", "href": "/#por-que-nosotros" }
   ],
+  "reserva":{
+    "label": "Reservar",
+    "href": "/#reserva",
+    "hoverLabel": "Reservar"
+  },
   "cta": {
     "label": "Contacto",
     "href": "/#contacto",
