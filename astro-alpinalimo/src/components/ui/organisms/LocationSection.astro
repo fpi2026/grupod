@@ -1,0 +1,86 @@
+---
+// Why: standalone location section for the park. It reads src/data/sections/location-section.json,
+// so the text, address and map pin can be changed without touching this component.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { locationSection } from '@data/index';
+import {
+  getGoogleMapsDirectionsUrl,
+  getGoogleMapsEmbedUrl,
+  getGoogleMapsPlaceUrl,
+  getWazeUrl,
+} from '@utils/directions';
+
+const { eyebrow, title, description, mapTitle, place, highlights, actions, tip } = locationSection;
+const target = { query: place.mapsQuery, coordinates: place.coordinates };
+
+const embedUrl = getGoogleMapsEmbedUrl(target, place.zoom);
+const placeUrl = getGoogleMapsPlaceUrl(target);
+const googleDirectionsUrl = getGoogleMapsDirectionsUrl(target);
+const wazeUrl = getWazeUrl(target);
+const newTab = '(se abre en una pestaña nueva)';
+---
+
+<Section class="location-section home-section-spacing" id="ubicacion">
+  <Container>
+    <div class="location-panel">
+      <div class="location-copy">
+        <Text class="location-eyebrow">{eyebrow}</Text>
+        <Heading level={2} variant="section-heading-xl" class="location-title text-[clamp(2rem,6vw,2.5rem)] leading-[1.02] tracking-[-0.045em] md:text-[clamp(2.5rem,3.5vw,3.25rem)] md:leading-[1]">{title}</Heading>
+        <Text class="location-description">{description}</Text>
+
+        <address class="location-address">
+          <span class="location-address-label">{place.name}</span>
+          <span class="location-address-text">{place.address}</span>
+        </address>
+
+        <dl class="location-highlights">
+          {highlights.map((item) => (
+              <div>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+          ))}
+        </dl>
+
+        <div class="location-actions">
+          <Button href={googleDirectionsUrl} variant="primary" target="_blank" rel="noopener noreferrer" aria-label={`${actions.googleLabel} ${newTab}`}>
+            <svg slot="icon-left" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <circle cx="10" cy="8" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            {actions.googleLabel}
+          </Button>
+          <Button href={wazeUrl} variant="outline" target="_blank" rel="noopener noreferrer" aria-label={`${actions.wazeLabel} ${newTab}`}>
+            <svg slot="icon-left" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 16 16 3m0 0H8.5M16 3v7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {actions.wazeLabel}
+          </Button>
+        </div>
+
+        <Text class="location-tip">{tip}</Text>
+      </div>
+
+      <figure class="location-map">
+        <iframe
+            class="location-map-frame"
+            src={embedUrl}
+            title={mapTitle}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+        ></iframe>
+        <figcaption>
+          <span>{place.name}</span>
+          <a href={placeUrl} target="_blank" rel="noopener noreferrer">
+            {actions.viewLargerLabel}<span class="sr-only"> {newTab}</span>
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </Container>
+</Section>
