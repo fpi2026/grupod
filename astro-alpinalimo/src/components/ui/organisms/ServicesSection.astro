@@ -10,7 +10,7 @@ import { english, type Locale } from '../../../i18n';
 interface Props { locale?: Locale; }
 const { locale = 'en' } = Astro.props;
 const copy = locale === 'en' ? english.services : services;
-const actionLabels = locale === 'en' ? english.services.items.map((item) => item.action) : ['Hablar sobre construcción', 'Hablar sobre reforma', 'Hablar sobre acabados'];
+const actionLabels = locale === 'en' ? english.services.items.map((item) => item.action) : ['Hablar sobre rapel', 'Hablar sobre actividades', 'Hablar sobre caminata'];
 ---
 
 <Section id="uslugi" class="services-section home-section-spacing">
@@ -29,7 +29,7 @@ const actionLabels = locale === 'en' ? english.services.items.map((item) => item
           {index === 0 && (
             <img
               class="service-image service-image--exterior"
-              src="/assets/placeholders/image-portrait.svg"
+              src="/assets/placeholders/cascada-rapel.jpg"
               sizes="(max-width: 900px) 100vw, 33vw"
               alt=""
               width="1000"
@@ -39,23 +39,10 @@ const actionLabels = locale === 'en' ? english.services.items.map((item) => item
             />
           )}
 
-          {index === 1 && (
-            <img
-              class="service-image service-image--house"
-              src="/assets/placeholders/image-landscape.svg"
-              sizes="(max-width: 900px) 100vw, 33vw"
-              alt=""
-              width="1600"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-
           {index === 2 && (
             <img
               class="service-image service-image--interior"
-              src="/assets/placeholders/image-landscape.svg"
+              src="/assets/placeholders/caminata.jpg"
               sizes="(max-width: 900px) 100vw, 33vw"
               alt=""
               width="1600"

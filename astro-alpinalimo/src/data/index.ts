@@ -11,6 +11,7 @@ import footerJson from './navigation/footer.json';
 import headerJson from './navigation/header.json';
 import ctaJson from './sections/cta.json';
 import heroJson from './sections/hero.json';
+import locationSectionJson from './sections/location-section.json';
 import servicesJson from './sections/services.json';
 import testimonialsJson from './sections/testimonials.json';
 import privacyPageJson from './pages/privacy-policy.json';
@@ -25,6 +26,7 @@ import {
   heroSchema,
   legalSchema,
   lightboxSchema,
+  locationSectionSchema,
   pageSchema,
   seoSchema,
   servicesSchema,
@@ -50,3 +52,4 @@ export const services = servicesSchema.parse(servicesJson);
 export const testimonials = testimonialsSchema.parse(testimonialsJson);
 export const cta = ctaSectionSchema.parse(ctaJson);
 export const privacyPage = pageSchema.parse(privacyPageJson);
+export const locationSection = locationSectionSchema.parse(locationSectionJson);
