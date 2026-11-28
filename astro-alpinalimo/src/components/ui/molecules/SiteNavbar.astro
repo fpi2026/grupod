@@ -5,9 +5,9 @@ import { english, getLocalePath, type Locale } from '../../../i18n';
 
 const menuId = 'mobile-menu';
 interface Props { locale?: Locale; }
-const { locale = 'es' } = Astro.props;
+const { locale = 'en' } = Astro.props;
 const navigation = locale === 'en' ? english.nav : null;
-const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` : `/es/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` }));
+const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` : `/pl/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` }));
 const ctaLabel = navigation?.cta ?? headerData.cta.label;
 ---
 
@@ -24,7 +24,9 @@ const ctaLabel = navigation?.cta ?? headerData.cta.label;
     <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'es')} lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
     <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
   </nav>
-  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true">→</span></a>
+
+  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]">{reservaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
 
   <button
     type="button"
