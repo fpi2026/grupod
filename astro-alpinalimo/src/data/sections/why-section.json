@@ -1,30 +1,30 @@
 {
   "eyebrow": "Por qué elegirnos",
-  "title": "Un buen resultado empieza\ncon una buena colaboración.",
-  "image": "/assets/placeholders/image-landscape.svg",
+  "title": "Visita el Museo Geologico.",
+  "image": "/assets/placeholders/museo-1.jpg",
   "imageAlt": "Demo image placeholder",
   "gallery": [
-    { "image": "/assets/placeholders/image-landscape.svg", "alt": "Demo image placeholder" },
-    { "image": "/assets/placeholders/image-landscape.svg", "alt": "Demo image placeholder" },
-    { "image": "/assets/placeholders/image-landscape.svg", "alt": "Demo image placeholder" },
-    { "image": "/assets/placeholders/image-landscape.svg", "alt": "Demo image placeholder" }
+    { "image": "/assets/placeholders/museo-1.jpg", "alt": "Demo image placeholder" },
+    { "image": "/assets/placeholders/museo-2.jpg", "alt": "Demo image placeholder" },
+    { "image": "/assets/placeholders/museo-3.jpg", "alt": "Demo image placeholder" },
+    { "image": "/assets/placeholders/museo-4.jpg", "alt": "Demo image placeholder" }
   ],
   "items": [
     {
-      "title": "Alcance de obra claro",
-      "description": "Antes de cotizar, ordenamos qué incluye el proyecto y cuáles son los siguientes pasos."
+      "title": "Explora",
+      "description": "Explora la rica historia geológica de Metapán en este pequeño pero fascinante museo de Parque Geoturistico El Limo."
     },
     {
-      "title": "Contacto en cada etapa",
-      "description": "Los acuerdos y decisiones los conversamos juntos durante la ejecución."
+      "title": "Admira",
+      "description": "Aquí, podrás admirar fósiles que datan de más de 150 millones de años, del Cretácico superior."
     },
     {
-      "title": "Soluciones a medida del proyecto",
-      "description": "Adaptamos el alcance y los materiales a las necesidades del espacio."
+      "title": "Aprende",
+      "description": "El museo integra divulgación científica, educación ambiental y actividades para estudiantes, familias e investigadores interesados en conocer el pasado de la Tierra."
     },
     {
-      "title": "Atención a los detalles",
-      "description": "Los acabados los definimos a partir de materiales y ejemplos concretos."
+      "title": "Disfruta",
+      "description": "Cada exhibición cuenta la historia de un mundo prehistórico, transportándote a una era en la que gigantes reptiles y criaturas marinas dominaban el planeta."
     }
   ]
 }

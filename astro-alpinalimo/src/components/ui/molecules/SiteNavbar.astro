@@ -9,6 +9,7 @@ const { locale = 'en' } = Astro.props;
 const navigation = locale === 'en' ? english.nav : null;
 const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` : `/pl/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` }));
 const ctaLabel = navigation?.cta ?? headerData.cta.label;
+const reservaLabel = headerData.reserva.label;
 ---
 
 <header class="navbar relative mx-auto flex min-h-[4.5rem] w-[calc(100%_-_2rem)] max-w-[88rem] items-center justify-between gap-2 rounded-3xl border border-[color-mix(in_srgb,var(--color-brand-dark)_8%,transparent)] bg-[var(--color-surface)] px-4 shadow-[var(--ui-elevation-soft)] md:px-6" data-navbar>
