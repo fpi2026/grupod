@@ -26,7 +26,7 @@ const reservaLabel = headerData.reserva.label;
     <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'es')} lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
   </nav>
 
-  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]">{reservaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{reservaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
   <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
 
   <button
