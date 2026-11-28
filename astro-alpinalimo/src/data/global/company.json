@@ -1,11 +1,11 @@
 {
-  "fullName": "FORMA Demo",
+  "fullName": "Cabañas Alpinas El Limo",
   "name": "FORMA Demo",
   "branding": {
     "icon": "house",
     "font": "Instrument Sans",
     "tagline": "Example construction and renovation business.",
-    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "logoImage": "/assets/placeholders/logo-alpinalimo.avif",
     "favicon": "/logo.svg",
     "logoSuffix": "Demo"
   },
