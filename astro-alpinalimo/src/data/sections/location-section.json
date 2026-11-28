@@ -1,0 +1,36 @@
+{
+  "eyebrow": "Cómo llegar",
+  "title": "Entre bosque nuboso\ny cascadas.",
+  "description": "El Geoparque El Limo es un refugio familiar de más de 100 manzanas dentro de la Reserva de la Biosfera Trifinio–Montecristo, en el norte de Metapán. Aquí conviven senderos entre el bosque nuboso, quebradas de agua cristalina, cascadas y un museo de fósiles con restos de entre 150 y 180 millones de años.",
+  "mapTitle": "Mapa de Google con la ubicación del Geoparque El Limo, Metapán",
+  "place": {
+    "name": "Geoparque El Limo",
+    "address": "Cantón El Limo, km 122½ carretera a la frontera Anguiatú, Metapán, Santa Ana, El Salvador",
+    "mapsQuery": "Hostal El Limo, Metapán, Santa Ana, El Salvador",
+    "coordinates": {
+      "latitude": 14.41059066770537,
+      "longitude": -89.40021051106548
+    },
+    "zoom": 14
+  },
+  "highlights": [
+    {
+      "label": "Horario",
+      "value": "Lunes a domingo, 8:00 a. m. a 5:00 p. m."
+    },
+    {
+      "label": "Desde San Salvador",
+      "value": "Aproximadamente 3 horas y 30 minutos en vehículo"
+    },
+    {
+      "label": "Último tramo",
+      "value": "Camino rural: recomendamos vehículo 4x4"
+    }
+  ],
+  "actions": {
+    "googleLabel": "Cómo llegar con Google Maps",
+    "wazeLabel": "Cómo llegar con Waze",
+    "viewLargerLabel": "Ver mapa más grande"
+  },
+  "tip": "Si es tu primera visita, sal con tiempo: el último tramo se recorre despacio y la señal del teléfono puede fallar. Abre la ruta en tu app antes de salir de la carretera principal."
+}
