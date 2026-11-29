@@ -1,0 +1,343 @@
+---
+// Why: booking panel. Any element with [data-booking-open] opens it (optionally data-booking-option="<id>"
+// to preselect one). The visitor picks an accommodation, enters check-in and check-out, and the
+// details are sent to WhatsApp as a ready-made message. All texts, prices and options live in
+// src/data/global/booking.json.
+import { booking, whatsapp } from '@data/index';
+import '@styles/booking.css';
+import '@styles/booking-gallery.css';
+
+const { currency, eyebrow, title, intro, accommodations, labels, errors, message } = booking;
+const money = (amount: number) => `${currency}${amount.toLocaleString('en-US')}`;
+
+// The script needs only what it cannot read from the markup. "<" is escaped so the JSON can never close the tag.
+const config = JSON.stringify({
+  number: whatsapp.number,
+  currency,
+  labels: {
+    nightSingular: labels.nightSingular,
+    nightPlural: labels.nightPlural,
+    hintIncomplete: labels.hintIncomplete,
+    hintReady: labels.hintReady,
+    photoStatus: labels.photoStatus,
+  },
+  errors,
+  message,
+}).replace(/</g, '\\u003c');
+---
+
+<dialog class="booking-dialog" data-booking-dialog data-lenis-prevent aria-labelledby="booking-title">
+  <div class="booking-panel">
+    <header class="booking-header">
+      <div>
+        <p class="booking-eyebrow">{eyebrow}</p>
+        <h2 class="booking-title" id="booking-title">{title}</h2>
+        <p class="booking-intro">{intro}</p>
+      </div>
+      <button type="button" class="booking-close" data-booking-close aria-label={labels.close}>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+    </header>
+
+    <div class="booking-body">
+      <fieldset class="booking-step">
+        <legend class="booking-legend">{labels.stepAccommodation}</legend>
+        <ul class="booking-options">
+          {accommodations.map((item, index) => (
+              <li class="booking-option" data-option-item>
+                <label class="booking-option-head">
+                  <input
+                      class="sr-only"
+                      type="radio"
+                      name="accommodation"
+                      value={item.id}
+                      data-option
+                      data-name={item.name}
+                      data-price={item.pricePerNight}
+                      autofocus={index === 0}
+                  />
+                  <span class="booking-radio" aria-hidden="true"></span>
+                  <span class="booking-option-main">
+                  <span class="booking-option-name">
+                    {item.name}
+                    {item.popular && <span class="booking-badge">{labels.popular}</span>}
+                  </span>
+                  <span class="booking-option-tagline">{item.tagline}</span>
+                  <span class="booking-option-meta">
+                    <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 16V5m0 8h14a0 0 0 0 1 0 0v3M3 13h14v-1.5A2.5 2.5 0 0 0 14.5 9H9v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>{item.beds} {labels.bedsUnit}</span>
+                    <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8" cy="7" r="2.6" stroke="currentColor" stroke-width="1.4" /><path d="M3 16c.4-2.6 2.4-4 5-4s4.6 1.4 5 4M13.5 4.6a2.6 2.6 0 0 1 0 4.8M14.5 12.2c1.5.5 2.3 1.7 2.5 3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>{labels.upTo.replace('{count}', String(item.guests))}</span>
+                  </span>
+                </span>
+                  <span class="booking-option-price">{money(item.pricePerNight)}<small>{labels.perNight}</small></span>
+                </label>
+
+                <div class="booking-expand" inert>
+                  <div class="booking-expand-inner">
+                    <div class="booking-expand-body">
+                      <div class="booking-gallery" data-gallery role="region" aria-roledescription="carrusel" aria-label={labels.gallery.replace('{name}', item.name)}>
+                        <div class="booking-gallery-frame">
+                          <ul class="booking-gallery-track" data-gallery-track tabindex="0">
+                            {item.photos.map((photo, photoIndex) => (
+                                <li class="booking-gallery-slide" data-gallery-slide role="group" aria-roledescription="foto" aria-label={`${photoIndex + 1} / ${item.photos.length}`}>
+                                  <img src={photo.src} alt={photo.alt} width="800" height="600" loading="lazy" decoding="async" />
+                                </li>
+                            ))}
+                          </ul>
+                          {item.photos.length > 1 && (
+                              <>
+                                <button type="button" class="booking-gallery-arrow booking-gallery-arrow--prev" data-gallery-prev aria-label={labels.previousPhoto}>
+                                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                </button>
+                                <button type="button" class="booking-gallery-arrow booking-gallery-arrow--next" data-gallery-next aria-label={labels.nextPhoto}>
+                                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                </button>
+                              </>
+                          )}
+                        </div>
+                        {item.photos.length > 1 && (
+                            <div class="booking-gallery-dots">
+                              {item.photos.map((_, photoIndex) => (
+                                  <button type="button" class="booking-gallery-dot" data-gallery-dot aria-label={labels.goToPhoto.replace('{number}', String(photoIndex + 1))} aria-current={photoIndex === 0 ? 'true' : undefined}></button>
+                              ))}
+                            </div>
+                        )}
+                        <p class="sr-only" role="status" aria-live="polite" data-gallery-status></p>
+                      </div>
+                      {item.description && <p class="booking-description">{item.description}</p>}
+                      {item.includes.length > 0 && (
+                          <>
+                            <p class="booking-includes-title">{labels.includes}</p>
+                            <ul class="booking-includes">
+                              {item.includes.map((include) => <li>{include}</li>)}
+                            </ul>
+                          </>
+                      )}
+                      <div class="booking-dates-slot" data-dates-slot></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+          ))}
+        </ul>
+      </fieldset>
+
+      <!-- One set of date fields: the script moves it inside the option that is selected. -->
+      <div class="booking-dates-holder" hidden>
+        <fieldset class="booking-dates" data-dates>
+          <legend class="booking-legend">{labels.stepDates}</legend>
+          <div class="booking-date-grid">
+            <label class="booking-field">
+              <span>{labels.checkIn}</span>
+              <input type="date" data-check-in />
+            </label>
+            <label class="booking-field">
+              <span>{labels.checkOut}</span>
+              <input type="date" data-check-out />
+            </label>
+          </div>
+          <p class="booking-error" role="alert" data-error></p>
+        </fieldset>
+      </div>
+    </div>
+
+    <footer class="booking-footer">
+      <dl class="booking-summary" data-summary hidden>
+        <div>
+          <dt data-summary-detail></dt>
+          <dd data-summary-total></dd>
+        </div>
+      </dl>
+      <a class="booking-submit" data-submit role="button" aria-disabled="true" aria-describedby="booking-hint" rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 3 8.5 11.5M17 3l-5.5 14-3-5.5L3 8.5 17 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>{labels.submit}</span>
+        <span class="sr-only" data-submit-note hidden>{labels.newTab}</span>
+      </a>
+      <p class="booking-hint" id="booking-hint" aria-live="polite" data-hint>{labels.hintIncomplete}</p>
+    </footer>
+
+    <script is:inline type="application/json" data-booking-config set:html={config}></script>
+  </div>
+</dialog>
+
+<script>
+  import { addDaysIso, buildBookingMessage, formatMoney, todayIso, validateStay } from '../../../utils/booking';
+  import { getWhatsAppUrl } from '../../../utils/whatsapp';
+
+  type Config = {
+    number: string;
+    currency: string;
+    labels: { nightSingular: string; nightPlural: string; hintIncomplete: string; hintReady: string; photoStatus: string };
+    errors: { invalidDate: string; checkInPast: string; checkOutNotAfter: string };
+    message: Parameters<typeof buildBookingMessage>[0]['copy'];
+  };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-booking-dialog]');
+
+  if (dialog) {
+    const config = JSON.parse(dialog.querySelector('[data-booking-config]')?.textContent ?? '{}') as Config;
+    const radios = Array.from(dialog.querySelectorAll<HTMLInputElement>('[data-option]'));
+    const items = Array.from(dialog.querySelectorAll<HTMLElement>('[data-option-item]'));
+    const dates = dialog.querySelector<HTMLElement>('[data-dates]')!;
+    const checkIn = dialog.querySelector<HTMLInputElement>('[data-check-in]')!;
+    const checkOut = dialog.querySelector<HTMLInputElement>('[data-check-out]')!;
+    const errorBox = dialog.querySelector<HTMLElement>('[data-error]')!;
+    const summary = dialog.querySelector<HTMLElement>('[data-summary]')!;
+    const summaryDetail = dialog.querySelector<HTMLElement>('[data-summary-detail]')!;
+    const summaryTotal = dialog.querySelector<HTMLElement>('[data-summary-total]')!;
+    const submit = dialog.querySelector<HTMLAnchorElement>('[data-submit]')!;
+    const submitNote = dialog.querySelector<HTMLElement>('[data-submit-note]')!;
+    const hint = dialog.querySelector<HTMLElement>('[data-hint]')!;
+    const body = dialog.querySelector<HTMLElement>('.booking-body')!;
+
+    const setSubmitEnabled = (href: string | null) => {
+      if (href) {
+        submit.setAttribute('href', href);
+        submit.setAttribute('aria-disabled', 'false');
+      } else {
+        submit.removeAttribute('href');
+        submit.setAttribute('aria-disabled', 'true');
+      }
+      submitNote.hidden = !href;
+    };
+
+    const update = () => {
+      const selected = radios.find((radio) => radio.checked);
+      const today = todayIso();
+      // Why: the minimum dates are set here, not at build time, so they are always right for the visitor's "today".
+      checkIn.min = today;
+      checkOut.min = addDaysIso(checkIn.value && checkIn.value >= today ? checkIn.value : today, 1);
+
+      const stay = validateStay({ checkIn: checkIn.value, checkOut: checkOut.value, today });
+      const message = !stay.ok && stay.error in config.errors ? config.errors[stay.error as keyof Config['errors']] : '';
+      errorBox.textContent = message;
+      checkIn.setAttribute('aria-invalid', String(!stay.ok && (stay.error === 'checkInPast' || stay.error === 'invalidDate')));
+      checkOut.setAttribute('aria-invalid', String(!stay.ok && stay.error === 'checkOutNotAfter'));
+
+      if (!selected || !stay.ok) {
+        summary.hidden = true;
+        hint.textContent = config.labels.hintIncomplete;
+        setSubmitEnabled(null);
+        return;
+      }
+
+      const price = Number(selected.dataset.price);
+      const name = selected.dataset.name ?? '';
+      const total = price * stay.nights;
+      const nightsLabel = stay.nights === 1 ? config.labels.nightSingular : config.labels.nightPlural;
+      summaryDetail.textContent = `${stay.nights} ${nightsLabel} × ${formatMoney(price, config.currency)}`;
+      summaryTotal.textContent = formatMoney(total, config.currency);
+      summary.hidden = false;
+      hint.textContent = config.labels.hintReady;
+
+      const text = buildBookingMessage({
+        accommodation: name,
+        checkIn: checkIn.value,
+        checkOut: checkOut.value,
+        nights: stay.nights,
+        total,
+        currency: config.currency,
+        copy: config.message,
+      });
+      setSubmitEnabled(getWhatsAppUrl(config.number, text));
+    };
+
+    const select = (id: string) => {
+      const radio = radios.find((item) => item.value === id);
+      if (!radio) return;
+      radio.checked = true;
+      showSelected();
+    };
+
+    const showSelected = () => {
+      items.forEach((item, index) => {
+        const open = radios[index].checked;
+        item.classList.toggle('is-open', open);
+        item.querySelector<HTMLElement>('.booking-expand')?.toggleAttribute('inert', !open);
+        if (open) item.querySelector('[data-dates-slot]')?.append(dates);
+      });
+      update();
+    };
+
+    const open = (id?: string) => {
+      if (!dialog.open) dialog.showModal();
+      if (id) select(id);
+      body.scrollTop = 0;
+      update();
+    };
+
+    // Each accommodation has its own photo carousel. Only the selected one is on screen.
+    const initGallery = (gallery: HTMLElement) => {
+      const track = gallery.querySelector<HTMLElement>('[data-gallery-track]');
+      const slides = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-slide]'));
+      const dots = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-dot]'));
+      const status = gallery.querySelector<HTMLElement>('[data-gallery-status]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!track || slides.length < 2) return;
+
+      let active = 0;
+      const setActive = (index: number) => {
+        if (index === active) return;
+        active = index;
+        dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+        if (status) {
+          status.textContent = config.labels.photoStatus.replace('{current}', String(index + 1)).replace('{total}', String(slides.length));
+        }
+      };
+      const goTo = (index: number) => {
+        const target = (index + slides.length) % slides.length;
+        track.scrollTo({ left: slides[target].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        setActive(target);
+      };
+
+      // Keeps the dots in sync when the visitor swipes instead of using the arrows.
+      const observer = new IntersectionObserver(
+          (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(slides.indexOf(entry.target as HTMLElement))),
+          { root: track, threshold: 0.6 },
+      );
+      slides.forEach((slide) => observer.observe(slide));
+
+      gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => goTo(active - 1));
+      gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => goTo(active + 1));
+      dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+      track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); }
+      });
+    };
+    dialog.querySelectorAll<HTMLElement>('[data-gallery]').forEach(initGallery);
+
+    radios.forEach((radio) => radio.addEventListener('change', showSelected));
+    checkIn.addEventListener('input', update);
+    checkOut.addEventListener('input', update);
+
+    submit.addEventListener('click', (event) => {
+      if (submit.getAttribute('aria-disabled') === 'true') {
+        event.preventDefault();
+        update();
+        // Tells the visitor what is missing instead of doing nothing.
+        const missing = !radios.some((radio) => radio.checked) ? radios[0] : !checkIn.value ? checkIn : checkOut;
+        missing.focus();
+      }
+    });
+    submit.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        submit.click();
+      }
+    });
+
+    dialog.querySelector('[data-booking-close]')?.addEventListener('click', () => dialog.close());
+    // The panel fills the whole dialog box, so a click that lands on the dialog itself is a click on the backdrop.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>('[data-booking-open]');
+      if (!trigger) return;
+      event.preventDefault();
+      open(trigger.dataset.bookingOption);
+    });
+  }
+</script>

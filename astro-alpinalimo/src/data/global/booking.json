@@ -1,0 +1,83 @@
+{
+  "currency": "$",
+  "eyebrow": "Reserva",
+  "title": "Reserva tu estadía",
+  "intro": "Elige dónde quedarte, indica tus fechas y envía tu solicitud por WhatsApp para confirmar la disponibilidad.",
+  "accommodations": [
+    {
+      "id": "cabana-alpina",
+      "name": "Cabaña Alpina",
+      "tagline": "Refugio rústico en medio de la naturaleza",
+      "description": "La Cabaña Alpina Amaris es un refugio acogedor que combina estilo rústico con la tranquilidad de la naturaleza. Perfecta para quienes buscan desconectarse y disfrutar del paisaje natural. Con acceso sedan 4x2 constá de una manzana privada.Para máximo 4 personas. Persona Adicional en Habitación $10 incluye una cama adicional. Depósito del 50% al hacer reservación.",
+      "image": "/assets/placeholders/reserva/cabaña120.jpg",
+      "alt": "Cabaña Alpina rodeada de bosque",
+      "beds": "4",
+      "guests": 4,
+      "pricePerNight": 120,
+      "popular": true
+    },
+    {
+      "id": "cabana-familiar",
+      "name": "Cabaña Familiar",
+      "tagline": "Ideal para grupos grandes",
+      "image": "/assets/placeholders/image-landscape.svg",
+      "alt": "Interior de la Cabaña Familiar",
+      "beds": "4+",
+      "guests": 10,
+      "pricePerNight": 130,
+      "popular": false
+    },
+    {
+      "id": "habitacion-privada",
+      "name": "Habitación Privada",
+      "tagline": "Ideal para parejas o pequeñas familias",
+      "image": "/assets/placeholders/image-landscape.svg",
+      "alt": "Habitación Privada con camas de madera",
+      "beds": "1–2",
+      "guests": 3,
+      "pricePerNight": 40,
+      "popular": false
+    }
+  ],
+  "includes": [
+    "Baño Privado",
+    "Desayuno Local",
+    "Acceso a Senderos",
+    "Conexión WiFi",
+    "Agua de Manantial"
+  ],
+  "labels": {
+    "close": "Cerrar panel de reserva",
+    "stepAccommodation": "1. Elige tu alojamiento",
+    "stepDates": "2. Entrada y salida",
+    "popular": "Popular",
+    "bedsUnit": "camas",
+    "guestsUnit": "huéspedes",
+    "upTo": "Hasta {count}",
+    "perNight": "/ noche",
+    "includes": "Qué incluye",
+    "checkIn": "Entrada",
+    "checkOut": "Salida",
+    "nightSingular": "noche",
+    "nightPlural": "noches",
+    "summaryTotal": "Total estimado",
+    "submit": "Reservar por WhatsApp",
+    "newTab": "(se abre en una pestaña nueva)",
+    "hintIncomplete": "Elige un alojamiento y tus fechas para continuar.",
+    "hintReady": "Precio estimado. La disponibilidad se confirma por WhatsApp."
+  },
+  "errors": {
+    "invalidDate": "Revisa las fechas: alguna no es válida.",
+    "checkInPast": "La fecha de entrada no puede ser anterior a hoy.",
+    "checkOutNotAfter": "La salida debe ser después de la entrada."
+  },
+  "message": {
+    "greeting": "Hola, quisiera reservar en el Geoparque El Limo:",
+    "accommodation": "Alojamiento",
+    "checkIn": "Entrada",
+    "checkOut": "Salida",
+    "nights": "Noches",
+    "total": "Total estimado",
+    "closing": "¿Tienen disponibilidad?"
+  }
+}

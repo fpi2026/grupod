@@ -13,6 +13,83 @@ const ctaSchema = linkSchema.extend({
   hoverLabel: z.string().min(1).optional(),
 });
 
+const bookingText = z.string().min(1);
+
+export const whatsappSchema = z.object({
+  // Country code + number, digits only. Example for El Salvador: 50370000000.
+  number: z.string().regex(/^\d{8,15}$/, 'Use digits only, with the country code and no "+" or spaces.'),
+  message: z.string().min(1),
+  bubbleTitle: z.string().min(1),
+  bubbleText: z.string().min(1),
+  buttonLabel: z.string().min(1),
+  closeLabel: z.string().min(1),
+  showBubbleAfterMs: z.number().int().min(0).max(60000),
+});
+
+export const bookingSchema = z
+    .object({
+      currency: bookingText,
+      eyebrow: bookingText,
+      title: bookingText,
+      intro: bookingText,
+      accommodations: z
+          .array(
+              z.object({
+                id: z.string().regex(/^[a-z0-9-]+$/, 'Use lowercase letters, digits and dashes only.'),
+                name: bookingText,
+                tagline: bookingText,
+                description: bookingText.optional(),
+                image: bookingText,
+                alt: bookingText,
+                // Text, because the real offer says things like "4+" or "1–2".
+                beds: bookingText,
+                guests: z.number().int().positive(),
+                pricePerNight: z.number().positive(),
+                popular: z.boolean().default(false),
+              }),
+          )
+          .min(1),
+      includes: z.array(bookingText),
+      labels: z.object({
+        close: bookingText,
+        stepAccommodation: bookingText,
+        stepDates: bookingText,
+        popular: bookingText,
+        bedsUnit: bookingText,
+        guestsUnit: bookingText,
+        upTo: bookingText,
+        perNight: bookingText,
+        includes: bookingText,
+        checkIn: bookingText,
+        checkOut: bookingText,
+        nightSingular: bookingText,
+        nightPlural: bookingText,
+        summaryTotal: bookingText,
+        submit: bookingText,
+        newTab: bookingText,
+        hintIncomplete: bookingText,
+        hintReady: bookingText,
+      }),
+      errors: z.object({
+        invalidDate: bookingText,
+        checkInPast: bookingText,
+        checkOutNotAfter: bookingText,
+      }),
+      message: z.object({
+        greeting: bookingText,
+        accommodation: bookingText,
+        checkIn: bookingText,
+        checkOut: bookingText,
+        nights: bookingText,
+        total: bookingText,
+        closing: bookingText,
+      }),
+    })
+    .refine((value) => new Set(value.accommodations.map((item) => item.id)).size === value.accommodations.length, {
+      message: 'Accommodation ids must be unique.',
+      path: ['accommodations'],
+    });
+
 export const siteSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
