@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "languageLabel": "Language",
-  "switchLabel": "ES",
+  "switchLabel": "EN",
   "nav": { "items": ["Services", "Projects", "About us"], "cta": "Contact", "hoverCta": "Let’s talk", "menuOpen": "Open navigation menu", "menuClose": "Close navigation menu", "navLabel": "Main navigation", "languageLabel": "Choose language", "home": "FORMA, home page" },
   "hero": { "title": "A home begins with quality craftsmanship.", "description": "From construction work to interior finishing. The scope of work is tailored to each project.", "cta": "Let’s talk about your project", "services": ["Home construction", "Renovations", "Interior finishing"], "imageAlt": "Demo image placeholder" },
   "services": { "title": "We build spaces made for living.", "items": [{ "title": "Home construction", "description": "Construction work tailored to the stage and requirements of each project.", "action": "Discuss construction" }, { "title": "Renovations", "description": "Work that helps reshape and refresh a house or apartment.", "action": "Discuss a renovation" }, { "title": "Interior finishing", "description": "Walls, floors and details that bring a finished space together.", "action": "Discuss finishing" }] },

@@ -13,6 +13,87 @@ const ctaSchema = linkSchema.extend({
   hoverLabel: z.string().min(1).optional(),
 });
 
+const bookingText = z.string().min(1);
+
+export const whatsappSchema = z.object({
+  // Country code + number, digits only. Example for El Salvador: 50370000000.
+  number: z.string().regex(/^\d{8,15}$/, 'Use digits only, with the country code and no "+" or spaces.'),
+  message: z.string().min(1),
+  bubbleTitle: z.string().min(1),
+  bubbleText: z.string().min(1),
+  buttonLabel: z.string().min(1),
+  closeLabel: z.string().min(1),
+  showBubbleAfterMs: z.number().int().min(0).max(60000),
+});
+
+export const bookingSchema = z
+    .object({
+      currency: bookingText,
+      eyebrow: bookingText,
+      title: bookingText,
+      intro: bookingText,
+      accommodations: z
+          .array(
+              z.object({
+                id: z.string().regex(/^[a-z0-9-]+$/, 'Use lowercase letters, digits and dashes only.'),
+                name: bookingText,
+                tagline: bookingText,
+                description: bookingText.optional(),
+                  photos: z.array(z.object({ src: bookingText, alt: bookingText })).min(1).max(10),
+                  includes: z.array(bookingText),
+                // Text, because the real offer says things like "4+" or "1–2".
+                beds: bookingText,
+                guests: z.number().int().positive(),
+                pricePerNight: z.number().positive(),
+                popular: z.boolean().default(false),
+              }),
+          )
+          .min(1),
+      labels: z.object({
+        close: bookingText,
+        stepAccommodation: bookingText,
+        stepDates: bookingText,
+        popular: bookingText,
+        bedsUnit: bookingText,
+        guestsUnit: bookingText,
+        upTo: bookingText,
+        perNight: bookingText,
+        includes: bookingText,
+          gallery: bookingText,
+          previousPhoto: bookingText,
+          nextPhoto: bookingText,
+          goToPhoto: bookingText,
+          photoStatus: bookingText,
+        checkIn: bookingText,
+        checkOut: bookingText,
+        nightSingular: bookingText,
+        nightPlural: bookingText,
+        summaryTotal: bookingText,
+        submit: bookingText,
+        newTab: bookingText,
+        hintIncomplete: bookingText,
+        hintReady: bookingText,
+      }),
+      errors: z.object({
+        invalidDate: bookingText,
+        checkInPast: bookingText,
+        checkOutNotAfter: bookingText,
+      }),
+      message: z.object({
+        greeting: bookingText,
+        accommodation: bookingText,
+        checkIn: bookingText,
+        checkOut: bookingText,
+        nights: bookingText,
+        total: bookingText,
+        closing: bookingText,
+      }),
+    })
+    .refine((value) => new Set(value.accommodations.map((item) => item.id)).size === value.accommodations.length, {
+      message: 'Accommodation ids must be unique.',
+      path: ['accommodations'],
+    });
+
 export const siteSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
@@ -252,4 +333,30 @@ export const locationSectionSchema = z.object({
     viewLargerLabel: z.string().min(1),
   }),
   tip: z.string().min(1),
+});
+
+
+export const restaurantSectionSchema = z.object({
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+  intro: z.string().min(1),
+  labels: z.object({
+    carouselLabel: z.string().min(1),
+    previous: z.string().min(1),
+    next: z.string().min(1),
+    dotsLabel: z.string().min(1),
+    goToSlide: z.string().min(1),
+    status: z.string().min(1),
+  }),
+  slides: z
+      .array(
+          z.object({
+            category: z.string().min(1),
+            title: z.string().min(1),
+            description: z.string().min(1),
+            // Each slide is one collage: [large photo, top right photo, bottom right photo].
+            photos: z.array(z.object({ src: z.string().min(1), alt: z.string().min(1) })).length(3),
+          }),
+      )
+      .min(1),
 });

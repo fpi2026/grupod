@@ -7,3 +7,4 @@ public/assets/images-responsive/
 .env.*
 !.env.example
 *.log
+.idea
