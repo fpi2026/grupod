@@ -253,3 +253,29 @@ export const locationSectionSchema = z.object({
   }),
   tip: z.string().min(1),
 });
+
+
+export const restaurantSectionSchema = z.object({
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+  intro: z.string().min(1),
+  labels: z.object({
+    carouselLabel: z.string().min(1),
+    previous: z.string().min(1),
+    next: z.string().min(1),
+    dotsLabel: z.string().min(1),
+    goToSlide: z.string().min(1),
+    status: z.string().min(1),
+  }),
+  slides: z
+      .array(
+          z.object({
+            category: z.string().min(1),
+            title: z.string().min(1),
+            description: z.string().min(1),
+            // Each slide is one collage: [large photo, top right photo, bottom right photo].
+            photos: z.array(z.object({ src: z.string().min(1), alt: z.string().min(1) })).length(3),
+          }),
+      )
+      .min(1),
+});
