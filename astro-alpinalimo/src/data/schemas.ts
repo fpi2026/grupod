@@ -80,10 +80,10 @@ export const footerSchema = z.object({
     legalDocs: z.string().min(1),
   }),
   columns: z.array(
-    z.object({
-      title: z.string().min(1),
-      links: z.array(linkSchema),
-    }),
+      z.object({
+        title: z.string().min(1),
+        links: z.array(linkSchema),
+      }),
   ),
   legal: z.array(linkSchema),
   newsletter: z.object({
@@ -126,15 +126,15 @@ export const formMessagesSchema = z.object({
   heading: z.string().min(1),
   rodoConsent: z.string().min(1),
   defaultFields: z.array(
-    z.object({
-      name: z.string().min(1),
-      label: z.string().min(1),
-      type: z.string().min(1),
-      required: z.boolean(),
-      placeholder: z.string().min(1),
-      autoComplete: z.string().min(1).optional(),
-      rows: z.number().int().positive().optional(),
-    }),
+      z.object({
+        name: z.string().min(1),
+        label: z.string().min(1),
+        type: z.string().min(1),
+        required: z.boolean(),
+        placeholder: z.string().min(1),
+        autoComplete: z.string().min(1).optional(),
+        rows: z.number().int().positive().optional(),
+      }),
   ),
 });
 
@@ -183,10 +183,10 @@ export const servicesSchema = z.object({
   eyebrow: z.string().min(1),
   title: z.string().min(1),
   items: z.array(
-    z.object({
-      title: z.string().min(1),
-      description: z.string().min(1),
-    }),
+      z.object({
+        title: z.string().min(1),
+        description: z.string().min(1),
+      }),
   ),
 });
 
@@ -194,11 +194,11 @@ export const testimonialsSchema = z.object({
   eyebrow: z.string().min(1),
   title: z.string().min(1),
   items: z.array(
-    z.object({
-      quote: z.string().min(1),
-      author: z.string().min(1),
-      role: z.string().min(1),
-    }),
+      z.object({
+        quote: z.string().min(1),
+        author: z.string().min(1),
+        role: z.string().min(1),
+      }),
   ),
 });
 
@@ -218,10 +218,38 @@ export const pageSchema = z.object({
   title: z.string().min(1),
   lead: z.string().min(1),
   sections: z.array(
-    z.object({
-      heading: z.string().min(1),
-      body: z.string().min(1),
-    }),
+      z.object({
+        heading: z.string().min(1),
+        body: z.string().min(1),
+      }),
   ),
   cta: ctaSchema.optional(),
+});
+
+export const locationSectionSchema = z.object({
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  mapTitle: z.string().min(1),
+  place: z.object({
+    name: z.string().min(1),
+    address: z.string().min(1),
+    // Why: Google resolves the place by name when exact coordinates are not set yet.
+    mapsQuery: z.string().min(1),
+    // Exact pin. Copy it from Google Maps (right click on the place) for the best accuracy.
+    coordinates: z
+        .object({
+          latitude: z.number().min(-90).max(90),
+          longitude: z.number().min(-180).max(180),
+        })
+        .nullable(),
+    zoom: z.number().int().min(1).max(21),
+  }),
+  highlights: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).min(1),
+  actions: z.object({
+    googleLabel: z.string().min(1),
+    wazeLabel: z.string().min(1),
+    viewLargerLabel: z.string().min(1),
+  }),
+  tip: z.string().min(1),
 });

@@ -1,0 +1,222 @@
+{
+  "locale": "es",
+  "languageLabel": "Idioma",
+  "switchLabel": "EN",
+  "nav": {
+    "items": ["Servicios", "Proyectos", "Nosotros"],
+    "cta": "Contacto",
+    "hoverCta": "Hablemos",
+    "menuOpen": "Abrir menú de navegación",
+    "menuClose": "Cerrar menú de navegación",
+    "navLabel": "Navegación principal",
+    "languageLabel": "Elegir idioma",
+    "home": "FORMA, página de inicio"
+  },
+  "hero": {
+    "title": "Un hogar empieza con buena ejecución.",
+    "description": "Desde obra civil hasta acabados interiores. El alcance del trabajo se adapta a cada proyecto.",
+    "cta": "Hablemos de tu proyecto",
+    "services": ["Construcción de viviendas", "Reformas", "Acabados interiores"],
+    "imageAlt": "Imagen de demostración"
+  },
+  "services": {
+    "title": "Construimos espacios pensados para vivir.",
+    "items": [
+      {
+        "title": "Construcción de viviendas",
+        "description": "Trabajos de obra adaptados a la fase y requisitos de cada proyecto.",
+        "action": "Consultar sobre construcción"
+      },
+      {
+        "title": "Reformas",
+        "description": "Intervenciones para redistribuir y renovar una casa o departamento.",
+        "action": "Consultar sobre reforma"
+      },
+      {
+        "title": "Acabados interiores",
+        "description": "Muros, pisos y detalles que unifican un espacio terminado.",
+        "action": "Consultar sobre acabados"
+      }
+    ]
+  },
+  "projects": {
+    "title": "Espacios con carácter.",
+    "description": "Distintos espacios y distintas necesidades. Cada proyecto comienza conversando sobre lo que importa.",
+    "items": [
+      {
+        "category": "Construcción",
+        "title": "Vivienda con revestimiento de madera",
+        "description": "Volumen sencillo, madera natural y amplios ventanales. Una casa abierta al jardín.",
+        "alt": "Imagen de demostración"
+      },
+      {
+        "category": "Reforma",
+        "title": "Sala luminosa",
+        "description": "Materiales cálidos y tonos serenos. Un lugar para descansar lleno de luz natural.",
+        "alt": "Imagen de demostración"
+      },
+      {
+        "category": "Acabados",
+        "title": "Cocina en tonos cálidos",
+        "description": "Acabados en roble y mobiliario a medida para el espacio. Cada detalle en su lugar.",
+        "alt": "Imagen de demostración"
+      }
+    ],
+    "cta": "Hablemos de un proyecto similar"
+  },
+  "why": {
+    "title": "Los buenos resultados nacen de una buena colaboración.",
+    "gallery": [
+      { "alt": "Imagen de demostración" },
+      { "alt": "Imagen de demostración" },
+      { "alt": "Imagen de demostración" },
+      { "alt": "Imagen de demostración" }
+    ],
+    "items": [
+      {
+        "title": "Un alcance claro",
+        "description": "Antes de preparar un presupuesto, aclaramos qué incluye el proyecto y cuáles son los siguientes pasos."
+      },
+      {
+        "title": "Comunicación en cada etapa",
+        "description": "Tomamos decisiones en conjunto a lo largo de todo el proceso."
+      },
+      {
+        "title": "Soluciones a medida",
+        "description": "Ajustamos el alcance y los materiales a las necesidades reales del espacio."
+      },
+      {
+        "title": "Atención al detalle",
+        "description": "Revisamos las terminaciones con muestras y ejemplos reales."
+      }
+    ]
+  },
+  "process": {
+    "title": "De la primera conversación al espacio terminado.",
+    "description": "Cada paso mantiene el proceso ordenado, desde entender tus necesidades hasta los últimos detalles.",
+    "steps": [
+      {
+        "title": "Tus planes y necesidades",
+        "description": "Conocemos el proyecto, el espacio y tus expectativas."
+      },
+      {
+        "title": "Alcance y presupuesto",
+        "description": "Acordamos los trabajos necesarios y cómo dividirlos por etapas."
+      },
+      {
+        "title": "Ejecución y seguimiento",
+        "description": "Respetamos el alcance acordado y mantenemos comunicación constante durante la obra."
+      },
+      {
+        "title": "Entrega y detalles finales",
+        "description": "Revisamos el trabajo concluido y atendemos los últimos ajustes."
+      }
+    ],
+    "cta": "Cuéntanos sobre tu proyecto"
+  },
+  "testimonials": {
+    "title": "Una buena colaboración se recuerda.",
+    "description": "Contenido de demostración que muestra dónde pueden ir las reseñas al finalizar un proyecto.",
+    "introTitle": "Una buena colaboración permanece.",
+    "intro": "La mejor referencia viene de proyectos reales. En esta sección puedes mostrar las opiniones de tus clientes.",
+    "quote": "Sabíamos qué se había acordado y en qué punto iba la obra. El resultado es exactamente lo que planeamos.",
+    "caption": "Ejemplo de reseña de reforma",
+    "demo": "Reseña de demostración",
+    "aria": "Ejemplos de opiniones de clientes",
+    "previous": "Reseña anterior",
+    "next": "Siguiente reseña",
+    "items": [
+      {
+        "quote": "Durante la reforma vimos que un muro requería más trabajo del previsto. Primero recibimos una explicación y un presupuesto actualizado, y el equipo avanzó solo después de que lo aprobamos. Valoramos mucho que nada se hiciera sin consultarnos.",
+        "project": "Reforma de departamento",
+        "detail": "Alcance y avances periódicos",
+        "alt": "Imagen de demostración"
+      },
+      {
+        "quote": "Nuestra principal prioridad era acertar con los detalles de la cocina. Antes de instalar, revisamos muestras en nuestro propio espacio y con su luz. Quedaron dos pequeños ajustes en la entrega y ambos se resolvieron a tiempo.",
+        "project": "Acabados de cocina",
+        "detail": "Selección de materiales y entrega",
+        "alt": "Imagen de demostración"
+      },
+      {
+        "quote": "No podíamos ir a la obra todos los días, así que las fotos de avance tras cada etapa fueron de gran ayuda. Cuando tocó decidir un detalle de acceso, recibimos dos opciones con una explicación clara de sus diferencias.",
+        "project": "Construcción de vivienda",
+        "detail": "Seguimiento y decisiones por etapa",
+        "alt": "Imagen de demostración"
+      }
+    ]
+  },
+  "area": {
+    "title": "Cerca de tu proyecto.",
+    "description": "Evaluamos si podemos asumir un proyecto según su ubicación y alcance.",
+    "locationLabel": "Ubicación de ejemplo",
+    "scopesLabel": "Tipos de proyectos que podemos revisar",
+    "scopes": ["Casas", "Departamentos", "Espacios comerciales"],
+    "cta": "Consultar disponibilidad del proyecto",
+    "mapTitle": "Ubicación de ejemplo: Plaza del Centro",
+    "mapAlt": "Mapa que muestra la zona de servicio de ejemplo",
+    "openMap": "Abrir mapa en OpenStreetMap",
+    "attribution": "colaboradores"
+  },
+  "faq": {
+    "title": "Bueno saberlo antes de empezar.",
+    "description": "Algunas respuestas para ayudarte a preparar la primera conversación.",
+    "contactTitle": "¿Tienes un proyecto específico en mente?",
+    "contactText": "Cuéntanos sobre el trabajo previsto y conversamos sobre un posible alcance.",
+    "contactLink": "Ir al formulario de consulta",
+    "tabLabel": "Preguntas sobre cómo trabajamos",
+    "items": [
+      {
+        "question": "¿Cómo conviene preparar la primera conversación?",
+        "answer": "Describe brevemente el trabajo previsto, la ubicación y los tiempos deseados. Las fotos o planos ayudan, pero no son indispensables al inicio."
+      },
+      {
+        "question": "¿Qué influye en el presupuesto?",
+        "answer": "El alcance y el costo dependen del tipo de obra, el estado del inmueble, los materiales y los detalles del proyecto. Primero necesitamos entender el alcance antes de hablar de cifras concretas."
+      },
+      {
+        "question": "¿Puedo contratar solo una parte del trabajo?",
+        "answer": "Podemos revisar el alcance de forma individual y acordar qué tareas realizar y cómo se articulan con otras etapas."
+      },
+      {
+        "question": "¿Quién elige los materiales?",
+        "answer": "Definimos los materiales juntos, considerando los requisitos del proyecto, tus preferencias y las opciones disponibles."
+      },
+      {
+        "question": "¿Cómo se acuerda el cronograma?",
+        "answer": "Podemos fijar fechas una vez definido el alcance y la disponibilidad de materiales y equipos. Conviene mencionar tus plazos desde el primer contacto."
+      },
+      {
+        "question": "¿Trabajan fuera de la ciudad?",
+        "answer": "Depende de la ubicación y del alcance. Incluye la localidad o zona en tu mensaje para evaluarlo."
+      }
+    ]
+  },
+  "contact": {
+    "imageAlt": "Imagen de demostración",
+    "imageTitle": "Cuéntanos qué te gustaría construir.",
+    "imageCopy": "Comparte algunos detalles de tu proyecto y definimos el mejor punto de partida.",
+    "formTitle": "Empecemos con una conversación.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "workType": "Tipo de trabajo",
+    "workTypes": ["Construcción", "Reforma", "Acabados"],
+    "workTypeError": "Selecciona un tipo de trabajo.",
+    "message": "Unas palabras sobre tu proyecto",
+    "privacy": "Al enviar la consulta, confirmas que has leído la",
+    "privacyLink": "política de privacidad",
+    "submit": "Preparar consulta",
+    "success": "Tu consulta de ejemplo está lista. Esta demostración no envía mensajes.",
+    "footer": "Pie de página",
+    "credit": "Plantilla FORMA",
+    "nav": ["Servicios", "Proyectos", "Contacto"],
+    "formDemo": "Formulario de demostración. Tus datos no se envían."
+  },
+  "footer": {
+    "intro": "De una idea a un lugar\nque se sienta como hogar.",
+    "cta": "Hablemos de tu proyecto",
+    "aria": "Pie de página",
+    "credit": "Plantilla FORMA"
+  }
+}

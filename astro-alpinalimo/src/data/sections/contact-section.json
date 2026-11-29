@@ -1,10 +1,10 @@
 {
   "image": "/assets/placeholders/image-landscape.svg",
-  "imageAlt": "Demo image placeholder",
-  "imageTitle": "Opowiedz nam,\nco chcesz zbudować.",
-  "imageCopy": "Napisz kilka słów o planowanej inwestycji. Wspólnie ustalimy, od czego zacząć.",
-  "formTitle": "Zacznijmy od rozmowy.",
-  "submit": "Przygotuj zapytanie",
-  "demoNote": "Formularz demonstracyjny. Dane nie są wysyłane.",
-  "success": "Przykładowe zapytanie jest gotowe. W wersji demo wiadomość nie została wysłana."
+  "imageAlt": "Imagen de demostración",
+  "imageTitle": "Cuéntanos\nqué quieres construir.",
+  "imageCopy": "Escribe unas palabras sobre el proyecto previsto. Juntos definiremos por dónde empezar.",
+  "formTitle": "Empecemos con una conversación.",
+  "submit": "Preparar consulta",
+  "demoNote": "Formulario de demostración. Los datos no se envían.",
+  "success": "La consulta de ejemplo está lista. En la versión demo el mensaje no se ha enviado."
 }

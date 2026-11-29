@@ -1,23 +1,23 @@
 {
   "seo": {
-    "title": "FORMA, informacja o prywatności w demo",
-    "description": "Informacja o demonstracyjnym formularzu Formy i materiałach przykładowych."
+    "title": "FORMA, aviso de privacidad en la demo",
+    "description": "Información sobre el formulario de demostración de Forma y los materiales de ejemplo."
   },
   "tagline": "Demo",
-  "title": "Prywatność w wersji demo.",
-  "lead": "To demonstracyjny szablon strony, a nie strona rzeczywistej firmy budowlanej. Przed użyciem szablonu dla firmy należy przygotować własną politykę prywatności odpowiadającą faktycznemu działaniu strony.",
+  "title": "Privacidad en versión demo.",
+  "lead": "Esta es una plantilla de sitio web de demostración, no el sitio de una empresa constructora real. Antes de usar la plantilla para una empresa, debes elaborar tu propia política de privacidad que corresponda al funcionamiento real del sitio.",
   "sections": [
     {
-      "heading": "Formularz demonstracyjny",
-      "body": "Formularz sprawdza poprawność pól w przeglądarce. Nie wysyła wiadomości ani wpisanych danych do autora szablonu ani innej firmy. Komunikat po zatwierdzeniu formularza jest wyłącznie demonstracją. Nie należy wpisywać danych poufnych."
+      "heading": "Formulario de demostración",
+      "body": "El formulario valida los campos en el navegador. No envía mensajes ni los datos ingresados al autor de la plantilla ni a ninguna otra empresa. El mensaje tras enviar el formulario es únicamente una demostración. No ingreses datos confidenciales."
     },
     {
-      "heading": "Hosting i mapa",
-      "body": "Dostawcy hostingu i infrastruktury mogą przetwarzać standardowe dane techniczne połączenia. Mapa jest dostarczana przez OpenStreetMap i po jej załadowaniu przeglądarka łączy się z tym dostawcą. W szablonie nie skonfigurowano identyfikatorów Google Analytics ani Clarity."
+      "heading": "Hosting y mapa",
+      "body": "Los proveedores de alojamiento e infraestructura pueden procesar datos técnicos estándar de conexión. El mapa es proporcionado por OpenStreetMap y, al cargarse, el navegador se conecta con ese proveedor. En la plantilla no hay configurados identificadores de Google Analytics ni de Clarity."
     },
     {
-      "heading": "Materiały przykładowe",
-      "body": "Nazwy, opisy realizacji i opinie służą pokazaniu układu szablonu. Nie dokumentują usług rzeczywistej firmy."
+      "heading": "Materiales de ejemplo",
+      "body": "Los nombres, descripciones de proyectos y reseñas sirven para mostrar la estructura de la plantilla. No documentan los servicios de una empresa real."
     }
   ]
 }

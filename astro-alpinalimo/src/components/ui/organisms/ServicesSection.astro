@@ -10,7 +10,7 @@ import { english, type Locale } from '../../../i18n';
 interface Props { locale?: Locale; }
 const { locale = 'en' } = Astro.props;
 const copy = locale === 'en' ? english.services : services;
-const actionLabels = locale === 'en' ? english.services.items.map((item) => item.action) : ['Omów budowę', 'Omów remont', 'Omów wykończenie'];
+const actionLabels = locale === 'en' ? english.services.items.map((item) => item.action) : ['Hablar sobre rapel', 'Hablar sobre actividades', 'Hablar sobre caminata'];
 ---
 
 <Section id="uslugi" class="services-section home-section-spacing">
@@ -29,7 +29,7 @@ const actionLabels = locale === 'en' ? english.services.items.map((item) => item
           {index === 0 && (
             <img
               class="service-image service-image--exterior"
-              src="/assets/placeholders/image-portrait.svg"
+              src="/assets/placeholders/cascada-rapel.jpg"
               sizes="(max-width: 900px) 100vw, 33vw"
               alt=""
               width="1000"
@@ -39,23 +39,10 @@ const actionLabels = locale === 'en' ? english.services.items.map((item) => item
             />
           )}
 
-          {index === 1 && (
-            <img
-              class="service-image service-image--house"
-              src="/assets/placeholders/image-landscape.svg"
-              sizes="(max-width: 900px) 100vw, 33vw"
-              alt=""
-              width="1600"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-
           {index === 2 && (
             <img
               class="service-image service-image--interior"
-              src="/assets/placeholders/image-landscape.svg"
+              src="/assets/placeholders/caminata.jpg"
               sizes="(max-width: 900px) 100vw, 33vw"
               alt=""
               width="1600"
@@ -68,15 +55,15 @@ const actionLabels = locale === 'en' ? english.services.items.map((item) => item
           <div class="service-copy">
             <Heading level={3} variant="feature-title" class="service-title text-[clamp(1.625rem,2.1vw,2.25rem)] leading-[1.02] tracking-[-0.035em]">{item.title}</Heading>
             <Text variant="feature-body-sm" class="service-description text-base leading-[1.6]">{item.description}</Text>
-            <a class="service-text-link" href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'}>{actionLabels[index]}</a>
+            <a class="service-text-link" href={locale === 'en' ? '/#contact' : '/es/#contacto'}>{actionLabels[index]}</a>
           </div>
 
           <Button
-            href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'}
+            href={locale === 'en' ? '/#contact' : '/es/#contacto'}
             size="icon"
             variant="primary"
             class="service-action"
-            aria-label={locale === 'en' ? `${actionLabels[index]} using the enquiry form` : `${actionLabels[index]} przez formularz kontaktowy`}
+            aria-label={locale === 'en' ? `${actionLabels[index]} using the enquiry form` : `${actionLabels[index]} a través del formulario de contacto`}
           >
             <span class="arrow-loop--inline" aria-hidden="true"><span class="arrow-loop-out"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M5 15 15 5m0 0H7m8-0v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />

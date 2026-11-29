@@ -1,29 +1,29 @@
 {
-  "eyebrow": "Przykładowe realizacje",
-  "title": "Miejsca, które\nnabierają charakteru.",
-  "description": "Różne przestrzenie i różne potrzeby. Każdy projekt zaczyna się od rozmowy o tym, co jest ważne.",
+  "eyebrow": "Ejemplos de proyectos",
+  "title": "Espacios que\ncobran carácter.",
+  "description": "Distintos espacios y distintas necesidades. Cada proyecto empieza con una conversación sobre lo que importa.",
   "items": [
     {
-      "category": "Budowa",
-      "title": "Dom z drewnianą elewacją",
-      "description": "Prosta bryła, naturalne drewno i duże przeszklenia. Dom, który otwiera się na ogród.",
+      "category": "Construcción",
+      "title": "Casa con revestimiento de madera",
+      "description": "Volumen sencillo, madera natural y amplios ventanales. Una casa que se abre al jardín.",
       "image": "/assets/placeholders/image-landscape.svg",
       "alt": "Demo image placeholder"
     },
     {
-      "category": "Remont",
-      "title": "Salon pełen światła",
-      "description": "Ciepłe materiały i spokojne kolory. Przestrzeń do odpoczynku, wypełniona naturalnym światłem.",
+      "category": "Reforma",
+      "title": "Sala llena de luz",
+      "description": "Materiales cálidos y colores serenos. Un espacio para descansar, lleno de luz natural.",
       "image": "/assets/placeholders/image-landscape.svg",
       "alt": "Demo image placeholder"
     },
     {
-      "category": "Wykończenie",
-      "title": "Kuchnia w ciepłych tonach",
-      "description": "Dębowe wykończenia i zabudowa dopasowana do wnętrza. Każdy detal ma swoje miejsce.",
+      "category": "Acabados",
+      "title": "Cocina en tonos cálidos",
+      "description": "Acabados de roble y mobiliario integrado adaptado al interior. Cada detalle tiene su lugar.",
       "image": "/assets/placeholders/image-landscape.svg",
       "alt": "Demo image placeholder"
     }
   ],
-  "cta": "Porozmawiajmy o podobnym projekcie"
+  "cta": "Hablemos sobre un proyecto similar"
 }

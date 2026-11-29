@@ -9,12 +9,12 @@ import { privacyPage } from '@data';
 import Button from '@components/ui/atoms/Button.astro';
 ---
 
-<Layout locale="pl" title={privacyPage.seo.title} description={privacyPage.seo.description} renderNavbar={false} renderMobileDrawer={false} renderFooter={false}>
+<Layout locale="es" title={privacyPage.seo.title} description={privacyPage.seo.description} renderNavbar={false} renderMobileDrawer={false} renderFooter={false}>
   <Section>
     <Container>
       <SectionHeader title={privacyPage.title} description={privacyPage.lead} />
       <ContentSections sections={privacyPage.sections} class="grid gap-10 max-w-3xl" />
-      <Button href="/pl/" class="mt-10">Wróć do demo Formy</Button>
+      <Button href="/es/" class="mt-10">Volver a la demo de Forma</Button>
       <a class="language-switch mt-10" href="/privacy-policy/" lang="en" aria-label="Switch language to English">EN</a>
     </Container>
   </Section>

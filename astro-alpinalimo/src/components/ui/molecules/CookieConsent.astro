@@ -14,13 +14,13 @@ interface Props {
 
 const { title: titleProp, description: descriptionProp, acceptLabel: acceptLabelProp, essentialLabel: essentialLabelProp, settingsLabel: settingsLabelProp } = Astro.props;
 
-// Dlaczego: teksty banera czytamy z cookie-consent.json (edytowalne w CMS).
-// Props take precedence and hardcoded PL is just the ultimate fallback.
-const title = titleProp || cookieData.title || "Prywatność i Cookies";
-const description = descriptionProp || cookieData.description || "Używamy plików cookie, aby poprawić wygodę przeglądania. Korzystając ze strony, zgadzasz się na naszą <a href=\"/privacy-policy/\" class=\"font-semibold text-brand-primary underline decoration-brand-primary/30 underline-offset-4 hover:decoration-brand-primary transition-all\">politykę prywatności</a>.";
-const acceptLabel = acceptLabelProp || cookieData.acceptLabel || "Akceptuję";
-const essentialLabel = essentialLabelProp || cookieData.essentialLabel || "Niezbędne";
-const settingsLabel = settingsLabelProp || cookieData.settingsLabel || "Ustawienia cookies";
+// Por qué: los textos del banner se leen desde cookie-consent.json (editables en el CMS).
+// Props take precedence and hardcoded ES is just the ultimate fallback.
+const title = titleProp || cookieData.title || "Privacidad y Cookies";
+const description = descriptionProp || cookieData.description || "Usamos cookies para mejorar tu experiencia de navegación. Al usar el sitio, aceptas nuestra <a href=\"/privacy-policy/\" class=\"font-semibold text-brand-primary underline decoration-brand-primary/30 underline-offset-4 hover:decoration-brand-primary transition-all\">política de privacidad</a>.";
+const acceptLabel = acceptLabelProp || cookieData.acceptLabel || "Aceptar";
+const essentialLabel = essentialLabelProp || cookieData.essentialLabel || "Esenciales";
+const settingsLabel = settingsLabelProp || cookieData.settingsLabel || "Configuración de cookies";
 const acceptHover = cookieData.acceptLabel;
 const essentialHover = cookieData.essentialLabel;
 ---

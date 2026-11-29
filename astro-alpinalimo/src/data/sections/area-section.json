@@ -1,14 +1,14 @@
 {
-  "title": "Blisko Twojej\ninwestycji.",
-  "description": "Możliwość realizacji ustalamy na podstawie lokalizacji i zakresu prac.",
+  "title": "Cerca de tu\nproyecto.",
+  "description": "Evaluamos la viabilidad del proyecto según su ubicación y el alcance de los trabajos.",
   "location": {
-    "latitude": 50.06143,
-    "longitude": 19.93658,
+    "latitude": 14.4137418,
+    "longitude": -89.3997599,
     "label": "Rynek Główny, Kraków",
     "shortLabel": "Rynek Główny",
     "zoom": 15,
     "districtZoom": 16
   },
-  "scopes": ["Domy", "Mieszkania", "Lokale"],
-  "cta": "Sprawdź możliwość realizacji"
+  "scopes": ["Casas", "Departamentos", "Locales"],
+  "cta": "Consultar viabilidad del proyecto"
 }

@@ -16,10 +16,10 @@
     {
       "title": "Explore",
       "links": [
-        { "label": "Services", "href": "/#uslugi" },
-        { "label": "Projects", "href": "/#realizacje" },
-        { "label": "Why choose us", "href": "/#dlaczego-my" },
-        { "label": "Contact", "href": "/#kontakt" }
+        { "label": "Services", "href": "/#services" },
+        { "label": "Projects", "href": "/#projects" },
+        { "label": "Why choose us", "href": "/#why-us" },
+        { "label": "Contact", "href": "/#contact" }
       ]
     },
     {
@@ -43,7 +43,7 @@
     "title": "Have a project in mind?",
     "description": "Tell us what you are building and where you want to take it.",
     "ctaLabel": "Get in touch",
-    "ctaHref": "/#kontakt",
+    "ctaHref": "/#contact",
     "imageSrc": "/assets/placeholders/image-landscape.svg",
     "imageAlt": "Landscape image placeholder"
   }

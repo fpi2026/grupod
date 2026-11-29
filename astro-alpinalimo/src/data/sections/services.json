@@ -1,18 +1,18 @@
 {
-  "eyebrow": "Nasze usługi",
-  "title": "Budujemy przestrzenie,\nw których dobrze się żyje.",
+  "eyebrow": "Servicios especiales",
+  "title": "Servicios especiales",
   "items": [
     {
-      "title": "Budowa domów",
-      "description": "Zakres prac budowlanych dopasowany do etapu i założeń konkretnego projektu."
+      "title": "Rapel",
+      "description": "Desciende las importantes paredes de roca, sintiendo la adrenalina mientras te acercas al agua."
     },
     {
-      "title": "Remonty",
-      "description": "Prace, które pomagają zmienić układ i odświeżyć dom lub mieszkanie."
+      "title": "Actividades",
+      "description": "Las actividades opcionales en El Limo están diseñadas para todos los gustos. Desde caminatas por los bosques nebulosos, hasta emocionantes rutas,  hacer rapel en cascadas. Pueden disfrutar de paisajes majestuosos, observar la fauna local y relajarse al ritmo de la naturaleza."
     },
     {
-      "title": "Wykończenia wnętrz",
-      "description": "Ściany, podłogi i detale, które składają się na gotową przestrzeń."
+      "title": "Caminata al Bosque Nebuloso",
+      "description": "Explora un ecosistema mágico envuelto en niebla, hogar de flora y fauna endémica."
     }
   ]
 }

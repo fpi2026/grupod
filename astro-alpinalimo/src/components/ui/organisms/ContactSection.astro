@@ -21,12 +21,12 @@ interface Props {
 const { variant = 'original', showFooter = true, instance, locale = 'en' } = Astro.props;
 const copy = locale === 'en' ? english.contact : contact;
 const fieldId = (name: string) => `${instance ?? variant}-${name}`;
-const plWorkTypes = [
-  { value: 'budowa', label: 'Budowa' },
-  { value: 'remont', label: 'Remont' },
-  { value: 'wykonczenie', label: 'Wykończenie' },
+const esWorkTypes = [
+  { value: 'construccion', label: 'Construcción' },
+  { value: 'reforma', label: 'Reforma' },
+  { value: 'acabados', label: 'Acabados' },
 ];
-const workTypes = plWorkTypes.map((item, index) => ({ ...item, label: locale === 'en' ? english.contact.workTypes[index] : item.label }));
+const workTypes = esWorkTypes.map((item, index) => ({ ...item, label: locale === 'en' ? english.contact.workTypes[index] : item.label }));
 ---
 
 <Section id={`kontakt-${instance ?? variant}`} class:list={["contact-section", `contact--${variant}`, variant.startsWith('compact-') && 'contact--compact', "home-section-spacing"]}>
@@ -45,22 +45,22 @@ const workTypes = plWorkTypes.map((item, index) => ({ ...item, label: locale ===
         <form class="contact-form" data-contact-form data-success={copy.success}>
           <div class="contact-fields">
             <div class="contact-field">
-              <label class="sr-only" for={fieldId('name')}>{locale === 'en' ? english.contact.name : 'Imię'}</label>
-              <Input id={fieldId('name')} name="name" autocomplete="name" placeholder={locale === 'en' ? english.contact.name : 'Imię'} required />
+              <label class="sr-only" for={fieldId('name')}>{locale === 'en' ? english.contact.name : 'Nombre'}</label>
+              <Input id={fieldId('name')} name="name" autocomplete="name" placeholder={locale === 'en' ? english.contact.name : 'Nombre'} required />
             </div>
             <div class="contact-field">
-              <label class="sr-only" for={fieldId('email')}>{locale === 'en' ? english.contact.email : 'E-mail'}</label>
-              <Input id={fieldId('email')} name="email" type="email" autocomplete="email" placeholder={locale === 'en' ? english.contact.email : 'E-mail'} required />
+              <label class="sr-only" for={fieldId('email')}>{locale === 'en' ? english.contact.email : 'Correo electrónico'}</label>
+              <Input id={fieldId('email')} name="email" type="email" autocomplete="email" placeholder={locale === 'en' ? english.contact.email : 'Correo electrónico'} required />
             </div>
             <div class="contact-field">
-              <label class="sr-only" for={fieldId('phone')}>{locale === 'en' ? english.contact.phone : 'Telefon (opcjonalnie)'}</label>
-              <Input id={fieldId('phone')} name="phone" type="tel" autocomplete="tel" placeholder={locale === 'en' ? english.contact.phone : 'Telefon (opcjonalnie)'} />
+              <label class="sr-only" for={fieldId('phone')}>{locale === 'en' ? english.contact.phone : 'Teléfono (opcional)'}</label>
+              <Input id={fieldId('phone')} name="phone" type="tel" autocomplete="tel" placeholder={locale === 'en' ? english.contact.phone : 'Teléfono (opcional)'} />
             </div>
             <div class="contact-field">
-              <label class="sr-only" id={fieldId('work-type-label')} for={fieldId('work-type-trigger')}>{locale === 'en' ? english.contact.workType : 'Rodzaj prac'}</label>
+              <label class="sr-only" id={fieldId('work-type-label')} for={fieldId('work-type-trigger')}>{locale === 'en' ? english.contact.workType : 'Tipo de trabajo'}</label>
               <div class="contact-select" data-contact-select>
                 <select class="contact-select-native" id={fieldId('work-type')} name="workType" tabindex="-1" aria-hidden="true">
-                  <option value="" selected>{locale === 'en' ? english.contact.workType : 'Rodzaj prac'}</option>
+                  <option value="" selected>{locale === 'en' ? english.contact.workType : 'Tipo de trabajo'}</option>
                   {workTypes.map((workType) => <option value={workType.value}>{workType.label}</option>)}
                 </select>
                 <button
@@ -76,7 +76,7 @@ const workTypes = plWorkTypes.map((item, index) => ({ ...item, label: locale ===
                   data-select-trigger
                   data-has-value="false"
                 >
-                  <span data-select-value>{locale === 'en' ? english.contact.workType : 'Rodzaj prac'}</span>
+                  <span data-select-value>{locale === 'en' ? english.contact.workType : 'Tipo de trabajo'}</span>
                 </button>
                 <div class="contact-select-menu" id={fieldId('work-type-options')} role="listbox" aria-labelledby={fieldId('work-type-label')} hidden>
                   {workTypes.map((workType, index) => (
@@ -91,14 +91,14 @@ const workTypes = plWorkTypes.map((item, index) => ({ ...item, label: locale ===
                   ))}
                 </div>
               </div>
-              <span class="contact-select-error" id={fieldId('work-type-error')} role="alert" hidden>{locale === 'en' ? english.contact.workTypeError : 'Wybierz rodzaj prac.'}</span>
+              <span class="contact-select-error" id={fieldId('work-type-error')} role="alert" hidden>{locale === 'en' ? english.contact.workTypeError : 'Selecciona un tipo de trabajo.'}</span>
             </div>
             <div class="contact-field contact-field--wide">
-              <label class="sr-only" for={fieldId('message')}>{locale === 'en' ? english.contact.message : 'Kilka słów o projekcie'}</label>
-              <Textarea id={fieldId('message')} name="message" rows={4} placeholder={locale === 'en' ? english.contact.message : 'Kilka słów o projekcie'} required />
+              <label class="sr-only" for={fieldId('message')}>{locale === 'en' ? english.contact.message : 'Unas palabras sobre el proyecto'}</label>
+              <Textarea id={fieldId('message')} name="message" rows={4} placeholder={locale === 'en' ? english.contact.message : 'Unas palabras sobre el proyecto'} required />
             </div>
           </div>
-          <Text class="contact-privacy-note">{locale === 'en' ? english.contact.privacy : 'Wysyłając zapytanie, potwierdzają Państwo zapoznanie się z'} <a href={locale === 'en' ? '/privacy-policy/' : '/pl/privacy-policy/'}>{locale === 'en' ? english.contact.privacyLink : 'polityką prywatności'}</a>.</Text>
+          <Text class="contact-privacy-note">{locale === 'en' ? english.contact.privacy : 'Al enviar la consulta, confirmas que has leído la'} <a href={locale === 'en' ? '/privacy-policy/' : '/es/privacy-policy/'}>{locale === 'en' ? english.contact.privacyLink : 'política de privacidad'}</a>.</Text>
           <Button type="submit" variant="primary" size="lg" class="contact-submit">
             {copy.submit}
             <span slot="icon-right" class="arrow-loop--inline arrow-loop--r" aria-hidden="true"><span class="arrow-loop-out"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -113,14 +113,14 @@ const workTypes = plWorkTypes.map((item, index) => ({ ...item, label: locale ===
     </div>
 
     {showFooter && <footer class="contact-footer">
-      <a class="contact-wordmark" href={locale === 'en' ? '/#top' : '/pl/#top'} aria-label={locale === 'en' ? english.nav.home : 'FORMA, początek strony'}>
+      <a class="contact-wordmark" href={locale === 'en' ? '/#top' : '/es/#top'} aria-label={locale === 'en' ? english.nav.home : 'FORMA, página de inicio'}>
         <img src={company.branding.logoImage} alt="FORMA" width="768" height="146" loading="lazy" decoding="async" />
       </a>
-      <a class="contact-credit" href="https://github.com/Wiktorkulas51/forma-astro-template" target="_blank" rel="noopener noreferrer">{locale === 'en' ? english.contact.credit : 'Szablon FORMA'}</a>
-      <nav aria-label={locale === 'en' ? english.contact.footer : 'Stopka'}>
-        <a href={locale === 'en' ? '/#uslugi' : '/pl/#uslugi'}>{locale === 'en' ? english.contact.nav[0] : 'Usługi'}</a>
-        <a href={locale === 'en' ? '/#realizacje' : '/pl/#realizacje'}>{locale === 'en' ? english.contact.nav[1] : 'Realizacje'}</a>
-        <a href={locale === 'en' ? '/#kontakt' : '/pl/#kontakt'}>{locale === 'en' ? english.contact.nav[2] : 'Kontakt'}</a>
+      <a class="contact-credit" href="https://github.com/Wiktorkulas51/forma-astro-template" target="_blank" rel="noopener noreferrer">{locale === 'en' ? english.contact.credit : 'Plantilla FORMA'}</a>
+      <nav aria-label={locale === 'en' ? english.contact.footer : 'Pie de página'}>
+        <a href={locale === 'en' ? '/#uslugi' : '/es/#servicios'}>{locale === 'en' ? english.contact.nav[0] : 'Servicios'}</a>
+        <a href={locale === 'en' ? '/#realizacje' : '/es/#proyectos'}>{locale === 'en' ? english.contact.nav[1] : 'Proyectos'}</a>
+        <a href={locale === 'en' ? '/#kontakt' : '/es/#contacto'}>{locale === 'en' ? english.contact.nav[2] : 'Contacto'}</a>
       </nav>
     </footer>}
   </Container>
