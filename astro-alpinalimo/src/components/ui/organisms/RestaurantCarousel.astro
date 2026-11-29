@@ -6,10 +6,14 @@ import Heading from '@components/ui/atoms/Heading.astro';
 import Text from '@components/ui/atoms/Text.astro';
 import Container from '@components/ui/layout/Container.astro';
 import Section from '@components/ui/layout/Section.astro';
-import { restaurantSection } from '@data/index';
+import { getRestaurantSection } from '@data/index';
+import { getLocale, type Locale } from '../../../i18n';
 import '@styles/restaurant.css';
 
-const { eyebrow, title, intro, labels, slides } = restaurantSection;
+interface Props { locale?: Locale; }
+const { locale = getLocale(Astro.url.pathname) } = Astro.props;
+const { eyebrow, title, intro, labels, slides } = getRestaurantSection(locale);
+const roleNames = locale === 'en' ? { carousel: 'carousel', slide: 'slide' } : { carousel: 'carrusel', slide: 'diapositiva' };
 const total = slides.length;
 const pad = (value: number) => String(value).padStart(2, '0');
 const roles = ['main', 'top', 'bottom'] as const;
@@ -57,10 +61,10 @@ const roles = ['main', 'top', 'bottom'] as const;
           <p class="sr-only" role="status" aria-live="polite" data-status></p>
         </div>
 
-        <div class="restaurant-carousel" role="region" aria-roledescription="carrusel" aria-label={labels.carouselLabel}>
+        <div class="restaurant-carousel" role="region" aria-roledescription={roleNames.carousel} aria-label={labels.carouselLabel}>
           <ul class="restaurant-track" data-track tabindex="0">
             {slides.map((slide, index) => (
-              <li class:list={['restaurant-slide', index % 2 === 1 && 'restaurant-slide--mirrored']} data-slide role="group" aria-roledescription="diapositiva" aria-label={`${index + 1} / ${total}`}>
+              <li class:list={['restaurant-slide', index % 2 === 1 && 'restaurant-slide--mirrored']} data-slide role="group" aria-roledescription={roleNames.slide} aria-label={`${index + 1} / ${total}`}>
                 {slide.photos.map((photo, photoIndex) => (
                   <figure class={`restaurant-photo restaurant-photo--${roles[photoIndex]}`}>
                     <img src={photo.src} alt={photo.alt} width={photoIndex === 0 ? 1200 : 800} height={photoIndex === 0 ? 1000 : 600} loading="lazy" decoding="async" />

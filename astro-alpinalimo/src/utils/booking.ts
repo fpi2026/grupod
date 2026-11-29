@@ -79,6 +79,7 @@ export interface BookingMessageInput {
   total: number;
   currency: string;
   copy: BookingMessageCopy;
+  dateLocale?:string;
 }
 
 /** Plain text message that is sent to WhatsApp. Line breaks become %0A when the link is built. */
@@ -88,8 +89,8 @@ export function buildBookingMessage(input: BookingMessageInput): string {
     copy.greeting,
     '',
     `• ${copy.accommodation}: ${input.accommodation}`,
-    `• ${copy.checkIn}: ${formatLongDate(input.checkIn)}`,
-    `• ${copy.checkOut}: ${formatLongDate(input.checkOut)}`,
+    `• ${copy.checkIn}: ${formatLongDate(input.checkIn, input.dateLocale)}`,
+    `• ${copy.checkOut}: ${formatLongDate(input.checkOut, input.dateLocale)}`,
     `• ${copy.nights}: ${input.nights}`,
     `• ${copy.total}: ${formatMoney(input.total, input.currency)}`,
     '',

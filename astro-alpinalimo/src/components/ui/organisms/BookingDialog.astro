@@ -3,17 +3,22 @@
 // to preselect one). The visitor picks an accommodation, enters check-in and check-out, and the
 // details are sent to WhatsApp as a ready-made message. All texts, prices and options live in
 // src/data/global/booking.json.
-import { booking, whatsapp } from '@data/index';
+import { getBooking, whatsapp } from '@data/index';
+import { getLocale, type Locale } from '../../../i18n';
 import '@styles/booking.css';
 import '@styles/booking-gallery.css';
 
-const { currency, eyebrow, title, intro, accommodations, labels, errors, message } = booking;
+interface Props { locale?: Locale; }
+const { locale = getLocale(Astro.url.pathname) } = Astro.props;
+const { currency, eyebrow, title, intro, accommodations, labels, errors, message } = getBooking(locale);
+const roleNames = locale === 'en' ? { carousel: 'carousel', photo: 'photo' } : { carousel: 'carrusel', photo: 'foto' };
 const money = (amount: number) => `${currency}${amount.toLocaleString('en-US')}`;
 
 // The script needs only what it cannot read from the markup. "<" is escaped so the JSON can never close the tag.
 const config = JSON.stringify({
   number: whatsapp.number,
   currency,
+  dateLocale: locale === 'en' ? 'en-US' : 'es',
   labels: {
     nightSingular: labels.nightSingular,
     nightPlural: labels.nightPlural,
@@ -74,11 +79,11 @@ const config = JSON.stringify({
                 <div class="booking-expand" inert>
                   <div class="booking-expand-inner">
                     <div class="booking-expand-body">
-                      <div class="booking-gallery" data-gallery role="region" aria-roledescription="carrusel" aria-label={labels.gallery.replace('{name}', item.name)}>
+                      <div class="booking-gallery" data-gallery role="region" aria-roledescription={roleNames.carousel} aria-label={labels.gallery.replace('{name}', item.name)}>
                         <div class="booking-gallery-frame">
                           <ul class="booking-gallery-track" data-gallery-track tabindex="0">
                             {item.photos.map((photo, photoIndex) => (
-                                <li class="booking-gallery-slide" data-gallery-slide role="group" aria-roledescription="foto" aria-label={`${photoIndex + 1} / ${item.photos.length}`}>
+                                <li class="booking-gallery-slide" data-gallery-slide role="group" aria-roledescription={roleNames.photo} aria-label={`${photoIndex + 1} / ${item.photos.length}`}>
                                   <img src={photo.src} alt={photo.alt} width="800" height="600" loading="lazy" decoding="async" />
                                 </li>
                             ))}
@@ -166,6 +171,7 @@ const config = JSON.stringify({
   type Config = {
     number: string;
     currency: string;
+    dateLocale: string;
     labels: { nightSingular: string; nightPlural: string; hintIncomplete: string; hintReady: string; photoStatus: string };
     errors: { invalidDate: string; checkInPast: string; checkOutNotAfter: string };
     message: Parameters<typeof buildBookingMessage>[0]['copy'];
@@ -237,6 +243,7 @@ const config = JSON.stringify({
         total,
         currency: config.currency,
         copy: config.message,
+        dateLocale: config.dateLocale,
       });
       setSubmitEnabled(getWhatsAppUrl(config.number, text));
     };

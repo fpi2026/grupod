@@ -1,0 +1,145 @@
+{
+  "eyebrow": "Booking",
+  "title": "Book your stay",
+  "intro": "Choose where to stay, enter your dates and send your request via WhatsApp to confirm availability.",
+  "accommodations": [
+    {
+      "id": "cabana-alpina",
+      "name": "Alpine Cabin",
+      "tagline": "A rustic retreat surrounded by nature",
+      "description": "The Alpine Cabin is a cozy retreat that combines rustic style with the peace of nature. Perfect for those who want to unplug and enjoy the natural scenery. Up to 4 guests. Each additional person in the room is $10 and includes an extra bed. A 50% deposit is required when booking.",
+      "photos": [
+        {
+          "alt": "Alpine Cabin: exterior"
+        },
+        {
+          "alt": "Alpine Cabin: panoramic view"
+        },
+        {
+          "alt": "Alpine Cabin: bathroom"
+        },
+        {
+          "alt": "Alpine Cabin: kitchen"
+        },
+        {
+          "alt": "Alpine Cabin: bedroom"
+        }
+      ],
+      "includes": [
+        "Private bathroom",
+        "Local breakfast",
+        "Access for 2WD sedans",
+        "4 beds",
+        "Kitchen",
+        "Minibar",
+        "Coffee maker",
+        "Toaster oven",
+        "Wi-Fi",
+        "Spring water"
+      ]
+    },
+    {
+      "id": "cabana-familiar",
+      "name": "Family Cabin",
+      "tagline": "Ideal for large groups",
+      "description": "Designed for large groups. Includes museum admission and a hike to the waterfall. A 4x4 vehicle with low-range gear is required for the last km; you can also walk it or arrange a pickup ride for $10 per trip. Each additional person in the room is $10 and includes an extra bed. A 50% deposit is required when booking (at least 7 days in advance).",
+      "photos": [
+        {
+          "alt": "Family Cabin: panoramic exterior view of the wooden cabin"
+        },
+        {
+          "alt": "Family Cabin: balcony"
+        },
+        {
+          "alt": "Family Cabin: bedroom"
+        },
+        {
+          "alt": "Family Cabin: bathroom"
+        },
+        {
+          "alt": "Family Cabin: hammock area"
+        }
+      ],
+      "includes": [
+        "2 private bathrooms",
+        "Museum admission",
+        "Waterfall hike",
+        "Local breakfast",
+        "Trail access",
+        "Wi-Fi",
+        "Spring water"
+      ]
+    },
+    {
+      "id": "habitacion-privada",
+      "name": "Private Room",
+      "tagline": "Ideal for couples or small families",
+      "description": "Room for 2 adults plus children under 10. A 4x4 vehicle with low-range gear is required for the last km; you can also walk it or arrange a pickup ride for $10 per trip. Each additional person in the room is $10 and includes an extra bed. A 50% deposit is required when booking.",
+      "photos": [
+        {
+          "alt": "Private Room: room with two beds"
+        },
+        {
+          "alt": "Private Room: room with one bed"
+        },
+        {
+          "alt": "Private Room: large room with two beds"
+        },
+        {
+          "alt": "Private Room: large room with two large beds"
+        },
+        {
+          "alt": "Private Room: large room with two large beds and a bathroom"
+        }
+      ],
+      "includes": [
+        "Private bathroom",
+        "Museum visit",
+        "Waterfall hike",
+        "Local breakfast",
+        "Trail access",
+        "Wi-Fi",
+        "Spring water"
+      ]
+    }
+  ],
+  "labels": {
+    "close": "Close booking panel",
+    "stepAccommodation": "1. Choose your accommodation",
+    "stepDates": "2. Check-in and check-out",
+    "popular": "Popular",
+    "bedsUnit": "beds",
+    "guestsUnit": "guests",
+    "upTo": "Up to {count}",
+    "perNight": "/ night",
+    "includes": "What's included",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "nightSingular": "night",
+    "nightPlural": "nights",
+    "summaryTotal": "Estimated total",
+    "submit": "Book via WhatsApp",
+    "newTab": "(opens in a new tab)",
+    "hintIncomplete": "Choose an accommodation and your dates to continue.",
+    "hintReady": "Estimated price. Availability is confirmed via WhatsApp.",
+    "gallery": "Photos of {name}",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "goToPhoto": "View photo {number}",
+    "photoStatus": "Photo {current} of {total}"
+  },
+  "errors": {
+    "invalidDate": "Check your dates: one of them is not valid.",
+    "checkInPast": "The check-in date cannot be earlier than today.",
+    "checkOutNotAfter": "Check-out must be after check-in."
+  },
+  "message": {
+    "greeting": "Hello, I would like to book at El Limo Geopark:",
+    "accommodation": "Accommodation",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "nights": "Nights",
+    "total": "Estimated total",
+    "closing": "Do you have availability?"
+  }
+}
