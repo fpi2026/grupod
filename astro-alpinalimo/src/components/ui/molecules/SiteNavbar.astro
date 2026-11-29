@@ -9,7 +9,7 @@ const { locale = 'en' } = Astro.props;
 const navigation = locale === 'en' ? english.nav : null;
 const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` : `/pl/#${['uslugi', 'realizacje', 'dlaczego-my'][index]}` }));
 const ctaLabel = navigation?.cta ?? headerData.cta.label;
-const reservaLabel = headerData.reserva.label;
+const reservaLabel = locale === 'en' ? english.nav.book : headerData.reserva.label;
 ---
 
 <header class="navbar relative mx-auto flex min-h-[4.5rem] w-[calc(100%_-_2rem)] max-w-[88rem] items-center justify-between gap-2 rounded-3xl border border-[color-mix(in_srgb,var(--color-brand-dark)_8%,transparent)] bg-[var(--color-surface)] px-4 shadow-[var(--ui-elevation-soft)] md:px-6" data-navbar>
@@ -26,7 +26,7 @@ const reservaLabel = headerData.reserva.label;
     <a class="language-switch__option" href={getLocalePath(Astro.url.pathname, 'en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
   </nav>
 
-  <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{reservaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
+  <a data-booking-open class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{reservaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
   <a class="nav-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a>
 
   <button
@@ -44,7 +44,7 @@ const reservaLabel = headerData.reserva.label;
   <div class="mobile-menu" id={menuId} hidden>
     <nav aria-label={navigation?.navLabel ?? headerData.aria.navMain}>
       {links.map((item) => <a href={item.href} class="text-sm font-medium leading-none tracking-[-0.01em]">{item.label}</a>)}
-      <a class="mobile-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true">→</span></a>
+      <a data-booking-open class="mobile-cta rounded-[var(--ui-button-radius)] text-[15px] font-semibold tracking-[0.04em]" href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'}>{ctaLabel}<span class="arrow-loop" aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>

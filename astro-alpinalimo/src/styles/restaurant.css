@@ -1,0 +1,99 @@
+.restaurant-panel {
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 1.75rem;
+  background: var(--color-brand-dark);
+  color: var(--color-surface);
+}
+.restaurant-heading { display: grid; gap: 1rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.restaurant-eyebrow { margin: 0 0 0.75rem; color: var(--color-brand-primary); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.restaurant-title { max-width: 24ch; color: inherit; white-space: pre-line; }
+.restaurant-intro { max-width: 30rem; color: color-mix(in srgb, var(--color-surface) 72%, transparent); font-size: 0.95rem; line-height: 1.55; }
+
+.restaurant-body { display: grid; gap: 1.75rem; }
+.restaurant-info { display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-width: 0; }
+
+/* All captions share one grid cell, so the column keeps the height of the tallest one and does not jump. */
+.restaurant-captions { display: grid; }
+.restaurant-caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 260ms;
+}
+.restaurant-caption.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.restaurant-category { margin: 0 0 0.75rem; color: var(--color-brand-primary); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.restaurant-caption-title { color: inherit; }
+.restaurant-description { max-width: 28rem; margin-top: 0.9rem; color: color-mix(in srgb, var(--color-surface) 78%, transparent); font-size: 0.98rem; line-height: 1.6; }
+
+.restaurant-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
+.restaurant-controls[hidden] { display: none; }
+.restaurant-counter { margin: 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--color-surface) 72%, transparent); }
+.restaurant-counter [data-current] { color: var(--color-surface); font-weight: 600; }
+.restaurant-dots { display: flex; align-items: center; }
+.restaurant-dot { position: relative; width: 2rem; height: 2.75rem; border: 0; background: transparent; cursor: pointer; }
+.restaurant-dot::before { position: absolute; top: 50%; left: 50%; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--color-surface) 38%, transparent); content: ""; transform: translate(-50%, -50%); transition: width 220ms ease, background-color 220ms ease; }
+.restaurant-dot[aria-current="true"]::before { width: 1.5rem; background: var(--color-brand-primary); }
+.restaurant-dot:hover::before { background: color-mix(in srgb, var(--color-surface) 70%, transparent); }
+.restaurant-dot[aria-current="true"]:hover::before { background: var(--color-brand-primary); }
+.restaurant-arrows { display: flex; gap: 0.6rem; margin-left: auto; }
+.restaurant-arrow { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid color-mix(in srgb, var(--color-surface) 35%, transparent); border-radius: 50%; background: transparent; color: var(--color-surface); cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease; }
+.restaurant-arrow svg { width: 1.1rem; height: 1.1rem; }
+.restaurant-arrow:hover { border-color: var(--color-surface); background: color-mix(in srgb, var(--color-surface) 12%, transparent); }
+.restaurant-dot:focus-visible,
+.restaurant-arrow:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 2px; }
+
+.restaurant-carousel { min-width: 0; }
+.restaurant-track {
+  position: relative; /* slides measure their offset from the track */
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 1.1rem;
+}
+.restaurant-track::-webkit-scrollbar { display: none; }
+.restaurant-track:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 4px; }
+
+/* Collage: one large photo plus two stacked ones. Odd slides are mirrored so the collage feels varied. */
+.restaurant-slide {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+  height: clamp(21rem, 70vw, 34rem);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.restaurant-slide--mirrored { grid-template-columns: 1fr 1.35fr; }
+.restaurant-photo { min-width: 0; min-height: 0; margin: 0; overflow: hidden; border-radius: 1.1rem; background: color-mix(in srgb, var(--color-surface) 12%, var(--color-brand-dark)); }
+.restaurant-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+.restaurant-photo:hover img { transform: scale(1.04); }
+.restaurant-photo--main { grid-column: 1; grid-row: 1 / span 2; }
+.restaurant-photo--top { grid-column: 2; grid-row: 1; }
+.restaurant-photo--bottom { grid-column: 2; grid-row: 2; }
+.restaurant-slide--mirrored .restaurant-photo--main { grid-column: 2; }
+.restaurant-slide--mirrored .restaurant-photo--top,
+.restaurant-slide--mirrored .restaurant-photo--bottom { grid-column: 1; }
+
+@media (min-width: 48rem) {
+  .restaurant-heading { grid-template-columns: 1.15fr 0.85fr; align-items: start; gap: 2rem; }
+  .restaurant-intro { justify-self: end; text-align: right; }
+}
+@media (min-width: 56rem) {
+  .restaurant-body { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); align-items: stretch; gap: clamp(1.75rem, 4vw, 3.5rem); }
+  .restaurant-slide { height: clamp(26rem, 38vw, 34rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restaurant-caption,
+  .restaurant-dot::before,
+  .restaurant-photo img { transition: none; }
+  .restaurant-photo:hover img { transform: none; }
+}

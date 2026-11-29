@@ -35,11 +35,11 @@ function destinationOf(target: MapTarget): string {
 }
 
 /** Embeddable Google map. This URL format needs no API key. */
-export function getGoogleMapsEmbedUrl(target: MapTarget, zoom = 14): string {
+export function getGoogleMapsEmbedUrl(target: MapTarget, zoom = 14, language='es'): string {
   const parameters = new URLSearchParams({
     q: destinationOf(target),
     z: String(zoom),
-    hl: 'es',
+    hl: language,
     output: 'embed',
   });
   return `https://www.google.com/maps?${parameters}`;

@@ -6,7 +6,7 @@ import '../../styles/services.css';
 import SiteNavbar from '@components/ui/molecules/SiteNavbar.astro';
 import HeroSection from '@components/ui/organisms/HeroSection.astro';
 import ServicesSection from '@components/ui/organisms/ServicesSection.astro';
-import ProjectsSection from '@components/ui/organisms/ProjectsSection.astro';
+import RestaurantCarousel from '../../components/ui/organisms/RestaurantCarousel.astro';
 import WhySection from '@components/ui/organisms/WhySection.astro';
 import ProcessSection from '@components/ui/organisms/ProcessSection.astro';
 import TestimonialsSection from '@components/ui/organisms/TestimonialsSection.astro';
@@ -18,7 +18,7 @@ import '../../styles/projects.css';
 import '../../styles/why.css';
 import '../../styles/process.css';
 import '../../styles/testimonials.css';
-import '../styles/location.css';
+import '../../styles/location.css';
 import '../../styles/faq.css';
 import '../../styles/contact.css';
 import '../../styles/interactions.css';
@@ -29,7 +29,7 @@ import '../../styles/interactions.css';
     <SiteNavbar locale="en" />
     <HeroSection locale="en" />
     <ServicesSection locale="en" />
-    <div id="realizacje"><ProjectsSection variant="morph-refined" locale="en" /></div>
+    <RestaurantCarousel />
     <div id="dlaczego-my"><WhySection variant="collage" locale="en" /></div>
     <ProcessSection locale="en" />
     <div id="opinie"><TestimonialsSection variant="spread" refinement="warm" locale="en" /></div>

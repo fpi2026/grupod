@@ -7,6 +7,7 @@ import Navbar from '@components/ui/molecules/Navbar/index.astro';
 import MobileDrawer from '@components/ui/molecules/Navbar/shared/MobileDrawer.astro';
 import Footer from '@components/ui/molecules/Footer.astro';
 import { getLocale, getLocalePath, type Locale } from '../i18n';
+import BookingDialog from '@components/ui/organisms/BookingDialog.astro';
 
 interface Props {
   title?: string;
@@ -112,5 +113,6 @@ const ogImageUrl = new URL(ogImagePath, SITE_URL).toString();
         if (event.key === 'Escape') closeDrawer();
       });
     </script>
+    <BookingDialog locale={locale} />
   </body>
 </html>
