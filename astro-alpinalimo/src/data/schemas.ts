@@ -39,8 +39,8 @@ export const bookingSchema = z
                 name: bookingText,
                 tagline: bookingText,
                 description: bookingText.optional(),
-                image: bookingText,
-                alt: bookingText,
+                  photos: z.array(z.object({ src: bookingText, alt: bookingText })).min(1).max(10),
+                  includes: z.array(bookingText),
                 // Text, because the real offer says things like "4+" or "1–2".
                 beds: bookingText,
                 guests: z.number().int().positive(),
@@ -49,7 +49,6 @@ export const bookingSchema = z
               }),
           )
           .min(1),
-      includes: z.array(bookingText),
       labels: z.object({
         close: bookingText,
         stepAccommodation: bookingText,
@@ -60,6 +59,11 @@ export const bookingSchema = z
         upTo: bookingText,
         perNight: bookingText,
         includes: bookingText,
+          gallery: bookingText,
+          previousPhoto: bookingText,
+          nextPhoto: bookingText,
+          goToPhoto: bookingText,
+          photoStatus: bookingText,
         checkIn: bookingText,
         checkOut: bookingText,
         nightSingular: bookingText,
