@@ -7,20 +7,20 @@ import SectionHeader from '@components/ui/molecules/SectionHeader.astro';
 import Button from '@components/ui/atoms/Button.astro';
 ---
 
-<Layout locale="en" title="FORMA | Demo privacy information" description="Information about the demonstration form and sample content on the FORMA template." renderNavbar={false} renderMobileDrawer={false} renderFooter={false}>
+<Layout locale="es" title="FORMA | Información de privacidad en la versión demo" description="Información sobre el formulario de demostración y el contenido de ejemplo en la plantilla FORMA." renderNavbar={false} renderMobileDrawer={false} renderFooter={false}>
   <Section>
     <Container>
       <SectionHeader
-        title="Privacy in the demo version."
-        description="This is a demonstration website template, not a real construction company website. Before using the template for a business, prepare a privacy policy that reflects how the website actually works."
+        title="Privacidad en la versión de demostración."
+        description="Esta es una plantilla de sitio web de demostración, no el sitio web de una empresa constructora real. Antes de usar la plantilla para un negocio, prepara una política de privacidad que refleje cómo funciona realmente el sitio web."
       />
       <div class="grid max-w-3xl gap-10">
-        <section><h2 class="text-2xl font-semibold">Demonstration form</h2><p>The form validates fields in your browser. It does not send messages or entered details to the template author or any other company. The confirmation shown after submission is only a demonstration. Do not enter confidential information.</p></section>
-        <section><h2 class="text-2xl font-semibold">Hosting and map</h2><p>Hosting and infrastructure providers may process standard technical connection data. The map is provided by OpenStreetMap, and your browser connects to that provider when it loads. Google Analytics and Clarity IDs are not configured in this template.</p></section>
-        <section><h2 class="text-2xl font-semibold">Sample content</h2><p>Names, project descriptions and reviews illustrate the template layout. They do not describe services provided by a real company.</p></section>
+        <section><h2 class="text-2xl font-semibold">Formulario de demostración</h2><p>El formulario valida los campos en tu navegador. No envía mensajes ni datos ingresados al autor de la plantilla ni a ninguna otra empresa. La confirmación que se muestra tras enviarlo es solo una demostración. No ingreses información confidencial.</p></section>
+        <section><h2 class="text-2xl font-semibold">Hosting y mapa</h2><p>Los proveedores de hosting e infraestructura pueden procesar datos técnicos estándar de conexión. El mapa lo proporciona OpenStreetMap y tu navegador se conecta a ese proveedor al cargarlo. Los identificadores de Google Analytics y Clarity no están configurados en esta plantilla.</p></section>
+        <section><h2 class="text-2xl font-semibold">Contenido de ejemplo</h2><p>Los nombres, descripciones de proyectos y reseñas ilustran el diseño de la plantilla. No describen servicios prestados por una empresa real.</p></section>
       </div>
-      <Button href="/" class="mt-10">Back to the FORMA demo</Button>
-      <a class="language-switch mt-10" href="/es/privacy-policy/" lang="es" aria-label="Switch language to Spanish">ES</a>
+      <Button href="/" class="mt-10">Volver a la demo de FORMA</Button>
+      <a class="language-switch mt-10" href="/en/privacy-policy/" lang="en" aria-label="Switch language to English">EN</a>
     </Container>
   </Section>
 </Layout>
