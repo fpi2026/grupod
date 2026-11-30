@@ -37,7 +37,12 @@
         "headerTitle":"Conservación y Protección de los Bosques",
         "content": "Uno de nuestros principales compromisos es contribuir a la conservación de más de 100 manzanas de territorio natural vinculadas al proyecto familiar El Limo. Esta área comprende ecosistemas montañosos, vegetación nativa, fuentes de agua y espacios de importancia para la fauna silvestre.",
         "image": ""
-      }
+      },
+      {
+  "headerTitle": "Calidad del aire",
+  "content": "Monitoreo de la calidad del aire\nCabañas Alpinas El Limo cuenta con una estación de monitoreo de calidad del aire, desarrollada en colaboración con la Universidad de El Salvador (UES) y AireSV.\nEsta iniciativa permite consultar indicadores ambientales como el Índice de Calidad del Aire (ICA), las partículas PM2.5 y PM10, y el CO₂, según las mediciones disponibles, con registros que reflejan una calidad del aire excelente.\nVer historial en AireSV: https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL",
+  "image": "/assets/placeholders/calidad_aire.png"
+}
     ]
   },
   "services": {
