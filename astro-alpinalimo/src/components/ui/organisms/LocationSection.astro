@@ -6,7 +6,8 @@ import Text from '@components/ui/atoms/Text.astro';
 import Button from '@components/ui/atoms/Button.astro';
 import Container from '@components/ui/layout/Container.astro';
 import Section from '@components/ui/layout/Section.astro';
-import { locationSection } from '@data/index';
+import { getLocationSection } from '@data/index';
+import { getLocale, type Locale } from '../../../i18n';
 import {
   getGoogleMapsDirectionsUrl,
   getGoogleMapsEmbedUrl,
@@ -14,14 +15,16 @@ import {
   getWazeUrl,
 } from '@utils/directions';
 
-const { eyebrow, title, description, mapTitle, place, highlights, actions, tip } = locationSection;
+interface Props { locale?: Locale; }
+const { locale = getLocale(Astro.url.pathname) } = Astro.props;
+const { eyebrow, title, description, mapTitle, place, highlights, actions, tip } = getLocationSection(locale);
 const target = { query: place.mapsQuery, coordinates: place.coordinates };
 
-const embedUrl = getGoogleMapsEmbedUrl(target, place.zoom);
+const embedUrl = getGoogleMapsEmbedUrl(target, place.zoom, locale);
 const placeUrl = getGoogleMapsPlaceUrl(target);
 const googleDirectionsUrl = getGoogleMapsDirectionsUrl(target);
 const wazeUrl = getWazeUrl(target);
-const newTab = '(se abre en una pestaña nueva)';
+const newTab = locale === 'en' ? '(opens in a new tab)' : '(se abre en una pestaña nueva)';
 ---
 
 <Section class="location-section home-section-spacing" id="ubicacion">

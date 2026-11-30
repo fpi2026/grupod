@@ -20,6 +20,8 @@ type Props = {
   labels?: Labels;
 };
 
+const AIR_QUALITY_URL = 'https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL';
+
 const contentHeadings = [
   'Nuestra Misión',
   'Nuestra Visión',
@@ -88,17 +90,39 @@ export default function TestimonialSlider({ items, mode, labels }: Props) {
             </span>
 
             <blockquote>
-              {paragraphs.map((paragraph, index) => (
-                contentHeadings.includes(paragraph.trim()) ? (
-                  <h3 key={index} className="review-content-heading">
-                    {paragraph}
-                  </h3>
-                ) : (
+              {paragraphs.map((paragraph, index) => {
+                const trimmed = paragraph.trim();
+
+                if (contentHeadings.includes(trimmed)) {
+                  return (
+                    <h3 key={index} className="review-content-heading">
+                      {paragraph}
+                    </h3>
+                  );
+                }
+
+                if (trimmed.includes(AIR_QUALITY_URL)) {
+                  const prefix = trimmed.replace(AIR_QUALITY_URL, '').trim();
+                  return (
+                    <p key={index}>
+                      {prefix ? `${prefix} ` : ''}
+                      <a
+                        href={AIR_QUALITY_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {AIR_QUALITY_URL}
+                      </a>
+                    </p>
+                  );
+                }
+
+                return (
                   <p key={index}>
                     {paragraph}
                   </p>
-                )
-              ))}
+                );
+              })}
             </blockquote>
           </div>
         </figure>
@@ -132,4 +156,3 @@ export default function TestimonialSlider({ items, mode, labels }: Props) {
     </div>
   );
 }
-

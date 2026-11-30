@@ -1,0 +1,72 @@
+{
+  "eyebrow": "El restaurante",
+  "title": "Espacios que\ncobran carácter.",
+  "intro": "Un lugar para sentarse a comer y conversar entre el bosque, después de recorrer los senderos del parque.",
+  "labels": {
+    "carouselLabel": "Fotografías del restaurante",
+    "previous": "Diapositiva anterior",
+    "next": "Diapositiva siguiente",
+    "dotsLabel": "Elegir diapositiva",
+    "goToSlide": "Ir a la diapositiva {number}",
+    "status": "Diapositiva {current} de {total}: {title}"
+  },
+  "slides": [
+    {
+      "category": "Ambiente",
+      "title": "Un comedor rodeado de naturaleza",
+      "description": "Un espacio para descansar, comer y conversar rodeado de la naturaleza del parque.",
+      "photos": [
+        {
+          "src": "/assets/placeholders/restaurante-dia1R1.jpg",
+          "alt": "Foto del restaurante: instalación exterior"
+        },
+        {
+          "src": "/assets/placeholders/restaurante-dia4.jpg",
+          "alt": "Foto del restaurante: reunión interior"
+        },
+        {
+          "src": "/assets/placeholders/restaurante-exCrr.jpg",
+          "alt": "Foto del restaurante: mesas de balcon"
+        }
+      ]
+    },
+    {
+      "category": "Cocina",
+      "title": "Platillos para recuperar energías",
+      "description": "Platillos pensados para acompañar la visita y recuperar fuerzas después de caminar.",
+      "photos": [
+        {
+          "src": "/assets/placeholders/comida1.JPG",
+          "alt": "Foto del restaurante: postre"
+        },
+        {
+          "src": "/assets/placeholders/comida2R1.JPG",
+          "alt": "Foto del restaurante: platillo tipico"
+        },
+        {
+          "src": "/assets/placeholders/comida-sopa.webp",
+          "alt": "Foto del restaurante: sopa de gallina"
+        }
+      ]
+    },
+    {
+      "category": "Momentos",
+      "title": "Para compartir en familia o con amigos",
+      "description": "Un lugar cómodo para compartir la mesa en familia o con amigos después del recorrido.",
+      "photos": [
+        {
+          "src": "/assets/placeholders/restaurante-dia4R2.jpg",
+          "alt": "Foto del restaurante: grupo en la mesa"
+        },
+        {
+          "src": "/assets/placeholders/restaurante-noche2.jpg",
+          "alt": "Foto del restaurante: comedor nocturno"
+        },
+        {
+          "src": "/assets/placeholders/restaurante-dia3R1.jpg",
+          "alt": "Foto del restaurante: detalle bar"
+        }
+      ]
+    }
+  ]
+}
