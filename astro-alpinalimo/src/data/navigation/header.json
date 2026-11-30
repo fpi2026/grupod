@@ -2,7 +2,7 @@
   "items": [
     { "label": "Servicios", "href": "/#servicios" },
     { "label": "Proyectos", "href": "/#proyectos" },
-    { "label": "Sobre nosotros", "href": "/#por-que-nosotros" }
+    { "label": "Sobre nosotros", "href": "/#sobre-nosotros" }
   ],
   "reserva":{
     "label": "Reservar",

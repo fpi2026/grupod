@@ -4,6 +4,27 @@
   "switchLabel": "ES",
   "nav": { "items": ["Services", "Projects", "About us"], "cta": "Contact", "hoverCta": "Let’s talk", "menuOpen": "Open navigation menu", "menuClose": "Close navigation menu", "navLabel": "Main navigation", "languageLabel": "Choose language", "home": "FORMA, home page" },
   "hero": { "title": "A home begins with quality craftsmanship.", "description": "From construction work to interior finishing. The scope of work is tailored to each project.", "cta": "Let’s talk about your project", "services": ["Home construction", "Renovations", "Interior finishing"], "imageAlt": "Demo image placeholder" },
+  "about": {
+    "title": "About Us",
+    "description": "Sustainable tourism, biodiversity conservation, and authentic experiences in the Trifinio Fraternidad Biosphere Reserve.",
+    "items": [
+      {
+        "headerTitle": "Presentation",
+        "content": "Cabañas Alpinas El Limo is a Salvadoran tourism venture located in the El Limo canton—within the Metapán district and the municipality of Santa Ana Norte, El Salvador—situated in the vicinity of the Trifinio Fraternidad Biosphere Reserve.\nOur project stems from a vision that extends beyond conventional lodging: to demonstrate that tourism can serve as a tool for conserving forests, protecting biodiversity, creating opportunities for rural communities, and fostering a responsible relationship between people and nature.\nSustainable tourism, biodiversity conservation, and authentic experiences in the Trifinio Fraternidad Biosphere Reserve.\nSustainable tourism, biodiversity conservation, and authentic experiences in the Trifinio Fraternidad Biosphere Reserve.",
+        "image": "/assets/placeholders/casa-madera.jpg"
+      },
+      {
+        "headerTitle": "Philosophy",
+        "content": "Our Mission\nTo provide authentic, safe, and comfortable accommodation experiences immersed in nature, integrating responsible environmental practices, education, well-being, and community development.\nOur Vision\nTo establish ourselves as a leading example of sustainable and regenerative rural tourism in El Salvador, recognized for ecosystem protection, environmental innovation, and the quality of our experiences.\nOur Value Proposition\nAt Cabañas Alpinas El Limo, we offer more than just a place to sleep. We offer the opportunity to relax in the mountains, reconnect with nature, and take part in a tourism model that contributes to protecting forests and their biodiversity.",
+        "image": ""
+      },
+      {
+        "headerTitle": "Forest Conservation and Protection",
+        "content": "One of our main commitments is to contribute to the conservation of more than 100 manzanas of natural land associated with the El Limo family project. This area encompasses mountain ecosystems, native vegetation, water sources, and habitats of importance to wildlife.",
+        "image": ""
+      }
+    ]
+  },
   "services": { "title": "We build spaces made for living.", "items": [{ "title": "Home construction", "description": "Construction work tailored to the stage and requirements of each project.", "action": "Discuss construction" }, { "title": "Renovations", "description": "Work that helps reshape and refresh a house or apartment.", "action": "Discuss a renovation" }, { "title": "Interior finishing", "description": "Walls, floors and details that bring a finished space together.", "action": "Discuss finishing" }] },
   "projects": { "title": "Spaces with character.", "description": "Different spaces and different needs. Every project starts with a conversation about what matters.", "items": [{ "category": "Construction", "title": "A home with timber cladding", "description": "A simple form, natural timber and large windows. A home that opens onto the garden.", "alt": "Demo image placeholder" }, { "category": "Renovation", "title": "A light-filled living room", "description": "Warm materials and calm colours. A place to unwind, filled with natural light.", "alt": "Demo image placeholder" }, { "category": "Finishing", "title": "A kitchen in warm tones", "description": "Oak finishes and fitted cabinetry made for the space. Every detail has its place.", "alt": "Demo image placeholder" }], "cta": "Let’s discuss a similar project" },
   "why": { "title": "Good results start with good collaboration.", "gallery": [{ "alt": "Demo image placeholder" }, { "alt": "Demo image placeholder" }, { "alt": "Demo image placeholder" }, { "alt": "Demo image placeholder" }], "items": [{ "title": "A clear scope", "description": "Before preparing an estimate, we clarify what the project includes and what comes next." }, { "title": "Communication at every stage", "description": "We discuss decisions together throughout the project." }, { "title": "Solutions that fit", "description": "We tailor the scope and materials to the needs of the space." }, { "title": "Attention to detail", "description": "We discuss the finish using real materials and examples." }] },

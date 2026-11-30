@@ -19,6 +19,27 @@
     "services": ["Construcción de viviendas", "Reformas", "Acabados interiores"],
     "imageAlt": "Imagen de demostración"
   },
+  "about": {
+    "title": "Sobre nosotros",
+    "description": "Turismo sostenible, conservación de la biodiversidad y experiencias auténticas en la Reserva de la Biosfera Trifinio Fraternidad.",
+    "items": [
+      {
+        "headerTitle": "Presentación",
+        "content": "Cabañas Alpinas El Limo es un emprendimiento turístico salvadoreño ubicado en el cantón El Limo, distrito de Metapán, municipio de Santa Ana Norte, El Salvador, dentro del entorno de la Reserva de la Biosfera Trifinio Fraternidad. \nNuestro proyecto nace de una visión que va más allá del hospedaje convencional: demostrar que el turismo puede convertirse en una herramienta para conservar los bosques, proteger la biodiversidad, generar oportunidades para las comunidades rurales y promover una relación responsable entre las personas y la naturaleza.\nOfrecemos alojamiento en un entorno montañoso privilegiado, rodeado de vegetación, aire fresco, tranquilidad y paisajes naturales. Nuestro compromiso es que cada visitante encuentre un espacio de descanso y bienestar, mientras contribuye a mantener un modelo de turismo rural sostenible y regenerativo.\nCabañas Alpinas El Limo forma parte de una iniciativa familiar vinculada con el Parque Geoturístico El Limo, que integra naturaleza, educación ambiental, patrimonio geológico y paleontológico, conservación y experiencias turísticas.",
+        "image": "/assets/placeholders/casa-madera.jpg"
+      },
+      {
+        "headerTitle":"Filosofía",
+        "content": "Nuestra Misión\nBrindar experiencias de hospedaje auténticas, seguras y confortables en contacto con la naturaleza, integrando prácticas ambientales responsables, educación, bienestar y desarrollo comunitario.\nNuestra Visión\nConsolidarnos como un referente de turismo rural sostenible y regenerativo en El Salvador, reconocido por la protección de los ecosistemas, la innovación ambiental y la calidad de nuestras experiencias.\nNuestra Propuesta de Valor\nEn Cabañas Alpinas El Limo no solo ofrecemos un lugar para dormir. Ofrecemos la oportunidad de descansar en la montaña, reconectar con la naturaleza y participar en un modelo turístico que contribuye a proteger los bosques y su biodiversidad.",
+        "image": ""
+      },
+      {
+        "headerTitle":"Conservación y Protección de los Bosques",
+        "content": "Uno de nuestros principales compromisos es contribuir a la conservación de más de 100 manzanas de territorio natural vinculadas al proyecto familiar El Limo. Esta área comprende ecosistemas montañosos, vegetación nativa, fuentes de agua y espacios de importancia para la fauna silvestre.",
+        "image": ""
+      }
+    ]
+  },
   "services": {
     "title": "Construimos espacios pensados para vivir.",
     "items": [
