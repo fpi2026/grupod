@@ -26,10 +26,13 @@ import ProgramasSection from '@/components/ui/organisms/ProgramasSection.astro';
   <div class="home relative isolate pt-5 font-sans" id="top">
     <SiteNavbar locale="en" />
     <HeroSection locale="en" />
-    <ServicesSection locale="en" />
+    <div id="services">
+      <ServicesSection locale="en" />
+    </div>
+    
     <RestaurantCarousel />
     <div id="dlaczego-my"><WhySection variant="collage" locale="en" /></div>
-    <div id="opinie"><AboutSection variant="spread" refinement="warm" locale="en" /></div>
+    <div id="about-us"><AboutSection variant="spread" refinement="warm" locale="en" /></div>
     <div id="programas"><ProgramasSection variant="spread" refinement="warm" locale="en" /></div>
     <div id="obszar"><LocationSection /></div>
     <div id="stopka"><FooterSection variant="graphite-quiet" locale="en" /></div>

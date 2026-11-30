@@ -7,7 +7,7 @@ const menuId = 'mobile-menu';
 interface Props { locale?: Locale; }
 const { locale = 'en' } = Astro.props;
 const navigation = locale === 'en' ? english.nav : null;
-const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/${['#uslugi', '#realizacje', '#about-us'][index]}` : `/es/#${['uslugi', 'realizacje', 'sobre-nosotros'][index]}` }));
+const links = headerData.items.map((item, index) => ({ ...item, label: navigation?.items[index] ?? item.label, href: locale === 'en' ? `/en/#${['services', 'about-us'][index]}` : `/es/#${['servicios', 'sobre-nosotros'][index]}` }));
 const ctaLabel = navigation?.cta ?? headerData.cta.label;
 const reservaLabel = locale === 'en' ? english.nav.book : headerData.reserva.label;
 ---
