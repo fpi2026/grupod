@@ -10,9 +10,7 @@ import RestaurantCarousel from '../../components/ui/organisms/RestaurantCarousel
 import WhySection from '@components/ui/organisms/WhySection.astro';
 import AboutSection from '@components/ui/organisms/AboutSection.astro';
 import LocationSection from '../../components/ui/organisms/LocationSection.astro';
-import FaqSection from '@components/ui/organisms/FaqSection.astro';
 import FooterSection from '@components/ui/organisms/FooterSection.astro';
-import ContactSection from '@components/ui/organisms/ContactSection.astro';
 import '../../styles/projects.css';
 import '../../styles/why.css';
 import '../../styles/process.css';
@@ -34,8 +32,6 @@ import ProgramasSection from '@/components/ui/organisms/ProgramasSection.astro';
     <div id="opinie"><AboutSection variant="spread" refinement="warm" locale="en" /></div>
     <div id="programas"><ProgramasSection variant="spread" refinement="warm" locale="en" /></div>
     <div id="obszar"><LocationSection /></div>
-    <div id="faq"><FaqSection locale="en" /></div>
-    <div id="kontakt"><ContactSection variant="compact-air" showFooter={false} locale="en" /></div>
     <div id="stopka"><FooterSection variant="graphite-quiet" locale="en" /></div>
   </div>
 </Layout>
