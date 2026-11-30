@@ -12,6 +12,7 @@ import '../styles/projects.css';
 import '../styles/why.css';
 import ProcessSection from '@components/ui/organisms/ProcessSection.astro';
 import TestimonialsSection from '@components/ui/organisms/TestimonialsSection.astro';
+import { ProgramasSection } from '@/components/ui/organisms/ProgramasSection.astro';
 import LocationSection from '@components/ui/organisms/LocationSection.astro';
 import FaqSection from '@components/ui/organisms/FaqSection.astro';
 import FooterSection from '@components/ui/organisms/FooterSection.astro';
@@ -38,6 +39,9 @@ import '../styles/interactions.css';
     <ProcessSection locale="en" />
     <div id="opinie">
       <TestimonialsSection variant="spread" refinement="warm" locale="en" />
+    </div>
+    <div>
+      <ProgramasSection variant="spread" refinement="warm" locale="es" />
     </div>
     <div id="obszar">
       <LocationSection />

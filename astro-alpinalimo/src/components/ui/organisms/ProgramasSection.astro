@@ -3,7 +3,7 @@ import Heading from '@components/ui/atoms/Heading.astro';
 import Text from '@components/ui/atoms/Text.astro';
 import Container from '@components/ui/layout/Container.astro';
 import Section from '@components/ui/layout/Section.astro';
-import TestimonialSlider from './TestimonialSlider';
+import ProgramasSlider from './ProgramasSlider';
 
 import { english, spanish, type Locale } from '../../../i18n';
 
@@ -15,7 +15,7 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 
-const copy = locale === 'en' ? english.about : spanish.about;
+const copy = locale === 'en' ? english.programas : spanish.programas;
 
 const hasExplicitVariant = Astro.props.variant !== undefined;
 const variant = Astro.props.variant ?? 'spread';
@@ -25,21 +25,21 @@ const refinement = Astro.props.refinement ??
 
 const labels = locale === 'en'
   ? {
-      aria: 'About us sections',
+      aria: 'Ambiental Programs sections',
       previous: 'Previous section',
       next: 'Next section',
       demo: 'About us'
     }
   : {
-      aria: 'Secciones sobre nosotros',
+      aria: 'Secciones de Programas Ambientales',
       previous: 'Sección anterior',
       next: 'Siguiente sección',
-      demo: 'Sobre nosotros'
+      demo: 'Programas Ambientales'
     };
 ---
 
 <Section
-  id={locale === 'en' ? 'about-us' : 'sobre-nosotros'}
+  id={locale === 'en' ? 'environmental-programs' : 'programas-ambientales'}
   class="testimonials-section home-section-spacing"
 >
   <Container>
@@ -87,7 +87,7 @@ const labels = locale === 'en'
           ))}
         </div>
       ) : (
-        <TestimonialSlider
+        <ProgramasSlider
           items={copy.items}
           mode={variant}
           labels={labels}

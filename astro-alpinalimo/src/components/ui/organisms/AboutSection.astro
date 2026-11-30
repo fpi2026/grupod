@@ -1,0 +1,102 @@
+
+
+---
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import AboutSlider from './AboutSlider';
+
+import { english, spanish, type Locale } from '../../../i18n';
+
+interface Props {
+  refinement?: 'air' | 'frame' | 'warm' | 'detail';
+  variant?: 'original' | 'balanced' | 'slide' | 'project' | 'editorial' | 'spread' | 'centered' | 'framed' | 'quiet';
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const copy = locale === 'en' ? english.about : spanish.about;
+
+const hasExplicitVariant = Astro.props.variant !== undefined;
+const variant = Astro.props.variant ?? 'spread';
+
+const refinement = Astro.props.refinement ??
+  (hasExplicitVariant ? undefined : 'warm');
+
+const labels = locale === 'en'
+  ? {
+      aria: 'About us sections',
+      previous: 'Previous section',
+      next: 'Next section',
+      demo: 'About us'
+    }
+  : {
+      aria: 'Secciones sobre nosotros',
+      previous: 'Sección anterior',
+      next: 'Siguiente sección',
+      demo: 'Sobre nosotros'
+    };
+---
+
+<Section
+  id={locale === 'en' ? 'about-us' : 'sobre-nosotros'}
+  class="testimonials-section home-section-spacing"
+>
+  <Container>
+    <div class:list={[
+      'testimonials-layout',
+      variant !== 'original' && `testimonials-layout--${variant}`,
+      refinement && `testimonials-refinement--${refinement}`
+    ]}>
+
+      <header class="testimonials-heading">
+        <Heading
+          level={2}
+          variant="section-heading-xl"
+          class="testimonials-title text-[clamp(2.25rem,8vw,2.75rem)] leading-[0.98] tracking-[-0.05em] md:text-[clamp(3rem,4vw,4rem)] md:leading-[0.96]"
+        >
+          {copy.title}
+        </Heading>
+
+        <Text class="testimonials-intro">
+          {copy.description}
+        </Text>
+      </header>
+
+      {variant === 'original' ? (
+        <div class="about-content">
+          {copy.items.map((item) => (
+            <article class="about-item">
+              <Heading level={3} variant="feature-title">
+                {item.headerTitle}
+              </Heading>
+
+              {item.image && (
+                <img
+                  src={item.image}
+                  alt={item.headerTitle}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+
+              {item.content.split('\n').filter(Boolean).map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <AboutSlider
+          items={copy.items}
+          mode={variant}
+          labels={labels}
+          client:visible
+        />
+      )}
+
+    </div>
+  </Container>
+</Section>

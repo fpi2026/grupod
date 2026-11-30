@@ -8,8 +8,7 @@ import HeroSection from '@components/ui/organisms/HeroSection.astro';
 import ServicesSection from '@components/ui/organisms/ServicesSection.astro';
 import RestaurantCarousel from '../../components/ui/organisms/RestaurantCarousel.astro';
 import WhySection from '@components/ui/organisms/WhySection.astro';
-import ProcessSection from '@components/ui/organisms/ProcessSection.astro';
-import TestimonialsSection from '@components/ui/organisms/TestimonialsSection.astro';
+import AboutSection from '@components/ui/organisms/AboutSection.astro';
 import LocationSection from '../../components/ui/organisms/LocationSection.astro';
 import FaqSection from '@components/ui/organisms/FaqSection.astro';
 import FooterSection from '@components/ui/organisms/FooterSection.astro';
@@ -22,17 +21,18 @@ import '@styles/location.css';
 import '../../styles/faq.css';
 import '../../styles/contact.css';
 import '../../styles/interactions.css';
+import ProgramasSection from '@/components/ui/organisms/ProgramasSection.astro';
 ---
 
-<Layout locale="en" canonical="/" title="FORMA | Construction and renovation" description="A demonstration website template for local construction and renovation services." renderNavbar={false} renderMobileDrawer={false} renderFooter={false}>
+<Layout locale="en" canonical="/" title="Cabañas Alpinas El Limo - Geopark and Accommodation | Cabañas Alpinas El Limo" renderNavbar={false} renderMobileDrawer={false} renderFooter={false}>
   <div class="home relative isolate pt-5 font-sans" id="top">
     <SiteNavbar locale="en" />
     <HeroSection locale="en" />
     <ServicesSection locale="en" />
     <RestaurantCarousel />
     <div id="dlaczego-my"><WhySection variant="collage" locale="en" /></div>
-    <ProcessSection locale="en" />
-    <div id="opinie"><TestimonialsSection variant="spread" refinement="warm" locale="en" /></div>
+    <div id="opinie"><AboutSection variant="spread" refinement="warm" locale="en" /></div>
+    <div id="programas"><ProgramasSection variant="spread" refinement="warm" locale="en" /></div>
     <div id="obszar"><LocationSection /></div>
     <div id="faq"><FaqSection locale="en" /></div>
     <div id="kontakt"><ContactSection variant="compact-air" showFooter={false} locale="en" /></div>
