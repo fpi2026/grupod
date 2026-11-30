@@ -118,27 +118,26 @@
     ]
   },
   "process": {
-    "title": "De la primera conversación al espacio terminado.",
-    "description": "Cada paso mantiene el proceso ordenado, desde entender tus necesidades hasta los últimos detalles.",
+    "title": "Servicios complementarios",
+    "description": "",
     "steps": [
       {
-        "title": "Tus planes y necesidades",
-        "description": "Conocemos el proyecto, el espacio y tus expectativas."
+        "title": "Experiencias guiadas",
+        "description": "Nuestro objetivo es que la experiencia comience desde la llegada, con una atención cálida y personalizada, y continúe a través de actividades que permitan conocer el territorio."
       },
       {
-        "title": "Alcance y presupuesto",
-        "description": "Acordamos los trabajos necesarios y cómo dividirlos por etapas."
+        "title": "Actividades de naturaleza",
+        "description": "Descubre la belleza natural del área a través de senderos y actividades al aire libre."
       },
       {
-        "title": "Ejecución y seguimiento",
-        "description": "Respetamos el alcance acordado y mantenemos comunicación constante durante la obra."
+        "title": "Educación ambiental",
+        "description": "Aprende sobre la importancia de conservar el medio ambiente y cómo puedes contribuir a su protección."
       },
       {
-        "title": "Entrega y detalles finales",
-        "description": "Revisamos el trabajo concluido y atendemos los últimos ajustes."
+        "title": "Coordinación de visitas al Parque",
+        "description": "Organizamos y coordinamos visitas guiadas al Parque Geoturístico El Limo para ofrecer una experiencia enriquecedora."
       }
-    ],
-    "cta": "Cuéntanos sobre tu proyecto"
+    ]
   },
   "testimonials": {
     "title": "Una buena colaboración se recuerda.",

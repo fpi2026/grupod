@@ -1,7 +1,6 @@
 ---
 import Heading from '@components/ui/atoms/Heading.astro';
 import Text from '@components/ui/atoms/Text.astro';
-import Button from '@components/ui/atoms/Button.astro';
 import Container from '@components/ui/layout/Container.astro';
 import Section from '@components/ui/layout/Section.astro';
 import process from '../../../data/sections/process-section.json';
@@ -35,12 +34,5 @@ const copy = locale === 'en' ? english.process : process;
         </li>
       ))}
     </ol>
-
-    <Button href={locale === 'en' ? '/#kontakt' : '/es/#kontakt'} variant="ghost" class="process-cta">
-      {copy.cta}
-      <span slot="icon-right" class="arrow-loop--inline arrow-loop--r" aria-hidden="true"><span class="arrow-loop-out"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg></span></span>
-    </Button>
   </Container>
 </Section>
