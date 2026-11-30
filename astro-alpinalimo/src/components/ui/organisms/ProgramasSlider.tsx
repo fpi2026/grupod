@@ -43,6 +43,14 @@ export default function TestimonialSlider({ items, mode, labels }: Props) {
     setManual(true);
     setDirection(step);
     setActive((index) => (index + step + items.length) % items.length);
+    
+    requestAnimationFrame(() => {
+      document.getElementById('programas-ambientales')
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+    });
   }
 
   const paragraphs = review.content
