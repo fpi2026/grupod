@@ -44,7 +44,7 @@
 .testimonials-layout--slide:has(.review) .testimonials-title { font-size: clamp(1.9rem, 2.6vw, 2.4rem); }
 .review--project { padding: 0; }
 .review--project .review-slide { display: grid; }
-.review-image { display: block; width: 100%; height: 12rem; object-fit: cover; }
+.review-image { display: block; width: 100%; height: 12rem; object-fit: contain; }
 .review--project .review-story { padding: 1.5rem; }
 .review--project .review-story blockquote p { font-size: clamp(1.125rem, 1.4vw, 1.4rem); }
 .review--project .review-controls { margin: 0 1.5rem 1.5rem; }

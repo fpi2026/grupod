@@ -31,7 +31,7 @@
       {
         "headerTitle":"Filosofía",
         "content": "Nuestra Misión\nBrindar experiencias de hospedaje auténticas, seguras y confortables en contacto con la naturaleza, integrando prácticas ambientales responsables, educación, bienestar y desarrollo comunitario.\nNuestra Visión\nConsolidarnos como un referente de turismo rural sostenible y regenerativo en El Salvador, reconocido por la protección de los ecosistemas, la innovación ambiental y la calidad de nuestras experiencias.\nNuestra Propuesta de Valor\nEn Cabañas Alpinas El Limo no solo ofrecemos un lugar para dormir. Ofrecemos la oportunidad de descansar en la montaña, reconectar con la naturaleza y participar en un modelo turístico que contribuye a proteger los bosques y su biodiversidad.",
-        "image": ""
+        "image": "/assets/placeholders/filosofia.jpg"
       },
       {
         "headerTitle":"Conservación y Protección de los Bosques",
@@ -39,10 +39,56 @@
         "image": ""
       },
       {
-  "headerTitle": "Calidad del aire",
-  "content": "Monitoreo de la calidad del aire\nCabañas Alpinas El Limo cuenta con una estación de monitoreo de calidad del aire, desarrollada en colaboración con la Universidad de El Salvador (UES) y AireSV.\nEsta iniciativa permite consultar indicadores ambientales como el Índice de Calidad del Aire (ICA), las partículas PM2.5 y PM10, y el CO₂, según las mediciones disponibles, con registros que reflejan una calidad del aire excelente.\nVer historial en AireSV: https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL",
-  "image": "/assets/placeholders/calidad_aire.png"
-}
+        "headerTitle":"",
+        "content": "La ubicación del proyecto en la zona de influencia de la Reserva de la Biosfera Trifinio Fraternidad representa una responsabilidad ambiental especial, por su relación con la cuenca alta del río Lempa y los ecosistemas compartidos entre El Salvador, Guatemala y Honduras.\nNuestro principio: el bosque no es simplemente el paisaje que rodea nuestras cabañas; es el patrimonio natural que buscamos conservar.",
+        "image": "/assets/placeholders/biosfera-trifinio-faternidad.jpg"
+      }
+    ]
+  },
+  "programas": {
+    "title": "Programas y Prácticas de Sostenibilidad Ambiental",
+    "description": "", 
+    "items": [
+      {
+        "headerTitle": "Calidad del aire",
+        "content": "Monitoreo de la calidad del aire\nCabañas Alpinas El Limo cuenta con una estación de monitoreo de calidad del aire, desarrollada en colaboración con la Universidad de El Salvador (UES) y AireSV.\nEsta iniciativa permite consultar indicadores ambientales como el Índice de Calidad del Aire (ICA), las partículas PM2.5 y PM10, y el CO₂, según las mediciones disponibles, con registros que reflejan una calidad del aire excelente.\nVer historial en AireSV: https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL",
+        "image": "/assets/placeholders/calidad_aire.png"
+      },
+      {
+        "headerTitle": "Energía solar fotovoltaica",
+        "content": "Hemos incorporado paneles solares como parte de nuestro compromiso con el aprovechamiento de energías renovables y la reducción de la dependencia de fuentes convencionales de electricidad.\nEsta iniciativa ha contado con apoyo del programa DINÁMICA II y fortalece nuestra capacidad para operar con criterios de eficiencia energética.",
+        "image": "/assets/placeholders/energia-solar.jpg"
+      },
+      {
+        "headerTitle": "Tratamiento biológico de aguas residuales",
+        "content": "Contamos con un sistema de fosa séptica biológica, descrito en nuestra operación como sistema nanobiótico, orientado al tratamiento de aguas residuales mediante procesos biológicos.\nEsta infraestructura responde a la necesidad de manejar responsablemente las aguas utilizadas en el hospedaje y disminuir los riesgos de contaminación del entorno.",
+        "image": ""
+      },
+      {
+        "headerTitle": "Compostaje y aprovechamiento de residuos orgánicos",
+        "content": "Promovemos la transformación de residuos orgánicos mediante compostaje y prácticas de aprovechamiento de materia biodegradable.\nEstas acciones permiten disminuir los residuos destinados a disposición final y recuperar nutrientes para el suelo, favoreciendo una gestión más circular de los recursos.",
+        "image": ""
+      },
+      {
+        "headerTitle": "Separacion de residuos y reciclaje",
+        "content":"Implementamos prácticas de clasificación de residuos y aprovechamiento de materiales reutilizables.\nTrabajamos para fortalecer la reducción de desechos, la separación desde su origen y la sensibilización ambiental de colaboradores y visitantes.",
+        "image": ""
+      },
+      {
+        "headerTitle": "Reutilización de materiales y aprovechamiento de madera",
+        "content":"Incorporamos prácticas de reutilización creativa o upcycling, así como el aprovechamiento responsable de madera procedente de árboles caídos para determinados elementos e instalaciones.\nBuscamos prolongar la vida útil de los materiales y reducir el desperdicio.",
+        "image": ""
+      },
+      {
+        "headerTitle": "Huerta y producción local",
+        "content":"Impulsamos la producción y utilización de alimentos de origen local, incluyendo productos de nuestra huerta y actividades agropecuarias.\nEste enfoque permite vincular el servicio gastronómico con la economía rural y acercar a los visitantes al origen de sus alimentos.",
+        "image": "/assets/placeholders/huerta.avif"
+      },
+      {
+        "headerTitle": "Ventilación y eficiencia ambiental",
+        "content":"Hemos incorporado soluciones como extractores eólicos para favorecer la ventilación mediante el aprovechamiento del viento en nuestras cocina\nEstas tecnologías forman parte de nuestros esfuerzos para utilizar recursos naturales en el funcionamiento de las instalaciones.",
+        "image": ""
+      }
     ]
   },
   "services": {

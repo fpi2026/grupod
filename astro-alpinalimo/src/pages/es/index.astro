@@ -9,7 +9,8 @@ import ServicesSection from '@components/ui/organisms/ServicesSection.astro';
 import RestaurantCarousel from '../../components/ui/organisms/RestaurantCarousel.astro';
 import WhySection from '@components/ui/organisms/WhySection.astro';
 import ProcessSection from '@components/ui/organisms/ProcessSection.astro';
-import TestimonialsSection from '@components/ui/organisms/TestimonialsSection.astro';
+import AboutSection from '@/components/ui/organisms/AboutSection.astro';
+import ProgramasSection from '@/components/ui/organisms/ProgramasSection.astro';
 import LocationSection from '../../components/ui/organisms/LocationSection.astro';
 import FaqSection from '@components/ui/organisms/FaqSection.astro';
 import FooterSection from '@components/ui/organisms/FooterSection.astro';
@@ -36,8 +37,11 @@ import '@styles/interactions.css';
       <WhySection variant="collage" locale="es" />
     </div>
     <ProcessSection locale="es" />
-    <div id="opiniones">
-      <TestimonialsSection variant="spread" refinement="warm" locale="es" />
+    <div id="opinie">
+      <AboutSection variant="spread" refinement="warm" locale="es" />
+    </div>
+    <div id="programas">
+      <ProgramasSection variant="spread" refinement="warm" locale="es" />
     </div>
     <div id="area">
       <LocationSection />

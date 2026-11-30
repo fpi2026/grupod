@@ -1,7 +1,8 @@
+
 import { useState } from 'react';
 import { getResponsiveImageSrcSet } from '@utils/responsive-image';
 
-type AboutItem = {
+type ProgramaItem = {
   headerTitle: string;
   content: string;
   image: string;
@@ -15,7 +16,7 @@ type Labels = {
 };
 
 type Props = {
-  items: AboutItem[];
+  items: ProgramaItem[];
   mode: 'balanced' | 'slide' | 'project' | 'editorial' | 'spread' | 'centered' | 'framed' | 'quiet';
   labels?: Labels;
 };
@@ -53,7 +54,7 @@ export default function TestimonialSlider({ items, mode, labels }: Props) {
       className={`review review--${mode}`}
       role="region"
       aria-roledescription="carousel"
-      aria-label={labels?.aria ?? 'Sección sobre nosotros'}
+      aria-label={labels?.aria ?? 'Sección de Programas Ambientales'}
       onKeyDown={(event) => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
@@ -103,6 +104,7 @@ export default function TestimonialSlider({ items, mode, labels }: Props) {
 
                 if (trimmed.includes(AIR_QUALITY_URL)) {
                   const prefix = trimmed.replace(AIR_QUALITY_URL, '').trim();
+
                   return (
                     <p key={index}>
                       {prefix ? `${prefix} ` : ''}
