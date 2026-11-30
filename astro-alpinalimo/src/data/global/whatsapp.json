@@ -1,0 +1,9 @@
+{
+  "number": "50375683400",
+  "message": "Hola, quisiera información sobre el Geoparque El Limo.",
+  "bubbleTitle": "¿Necesitas ayuda?",
+  "bubbleText": "Escríbenos por WhatsApp y te respondemos tus dudas sobre la visita.",
+  "buttonLabel": "Escribir por WhatsApp",
+  "closeLabel": "Cerrar mensaje",
+  "showBubbleAfterMs": 3000
+}

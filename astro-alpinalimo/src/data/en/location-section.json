@@ -1,0 +1,21 @@
+{
+  "eyebrow": "How to get here",
+  "title": "Between cloud forest\nand waterfalls.",
+  "description": "El Limo Geopark is a family-run retreat of more than 100 manzanas (about 70 hectares) within the Trifinio–Montecristo Biosphere Reserve, in northern Metapán. Here you will find cloud forest trails, crystal-clear streams, waterfalls and a fossil museum with remains that are 150 to 180 million years old.",
+  "mapTitle": "Google map showing the location of El Limo Geopark, Metapán",
+  "place": {
+    "name": "El Limo Geopark",
+    "address": "Cantón El Limo, km 122½ on the road to the Anguiatú border crossing, Metapán, Santa Ana, El Salvador"
+  },
+  "highlights": [
+    { "label": "Opening hours", "value": "Monday to Sunday, 8:00 a.m. to 5:00 p.m." },
+    { "label": "From San Salvador", "value": "About 3 hours 30 minutes by car" },
+    { "label": "Final stretch", "value": "Rural road: we recommend a 4x4 vehicle" }
+  ],
+  "actions": {
+    "googleLabel": "Directions with Google Maps",
+    "wazeLabel": "Directions with Waze",
+    "viewLargerLabel": "View larger map"
+  },
+  "tip": "If this is your first visit, leave early: the final stretch is slow going and your phone signal may drop. Open the route in your app before leaving the main road."
+}

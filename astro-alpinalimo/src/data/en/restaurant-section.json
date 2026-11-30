@@ -1,0 +1,45 @@
+{
+  "eyebrow": "The restaurant",
+  "title": "Spaces with\ncharacter.",
+  "intro": "A place to sit down, eat and chat in the middle of the forest after exploring the park trails.",
+  "labels": {
+    "carouselLabel": "Restaurant photos",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "dotsLabel": "Choose a slide",
+    "goToSlide": "Go to slide {number}",
+    "status": "Slide {current} of {total}: {title}"
+  },
+  "slides": [
+    {
+      "category": "Atmosphere",
+      "title": "A dining room surrounded by nature",
+      "description": "A space to rest, eat and chat, surrounded by the nature of the park.",
+      "photos": [
+        { "alt": "Restaurant photo: outdoor area" },
+        { "alt": "Restaurant photo: indoor gathering" },
+        { "alt": "Restaurant photo: balcony tables" }
+      ]
+    },
+    {
+      "category": "Food",
+      "title": "Dishes to recharge your energy",
+      "description": "Dishes made to round off your visit and help you recover after a walk.",
+      "photos": [
+        { "alt": "Restaurant photo: dessert" },
+        { "alt": "Restaurant photo: traditional dish" },
+        { "alt": "Restaurant photo: hen soup" }
+      ]
+    },
+    {
+      "category": "Moments",
+      "title": "To share with family or friends",
+      "description": "A comfortable place to share a meal with family or friends after your tour.",
+      "photos": [
+        { "alt": "Restaurant photo: group at the table" },
+        { "alt": "Restaurant photo: dining room at night" },
+        { "alt": "Restaurant photo: bar detail" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+/* Photo carousel inside each accommodation. Photos use object-fit: contain, so the whole picture is always visible. */
+.booking-expand-body { padding-top: 0.5rem; } /* room for the focus ring of the carousel */
+
+.booking-gallery { display: grid; gap: 0.5rem; }
+.booking-gallery-frame { position: relative; }
+.booking-gallery-track {
+  position: relative; /* slides measure their offset from the track */
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 0.8rem;
+}
+.booking-gallery-track::-webkit-scrollbar { display: none; }
+.booking-gallery-track:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 2px; }
+
+.booking-gallery-slide {
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  scroll-snap-align: start;
+  background: color-mix(in srgb, var(--color-surface) 8%, var(--color-brand-dark));
+}
+.booking-gallery-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.booking-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 30%, transparent);
+  border-radius: 50%;
+  background: rgb(10 10 9 / 0.62);
+  color: var(--color-surface);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transform: translateY(-50%);
+  transition: background-color 180ms ease;
+}
+.booking-gallery-arrow svg { width: 1.1rem; height: 1.1rem; }
+.booking-gallery-arrow--prev { left: 0.5rem; }
+.booking-gallery-arrow--next { right: 0.5rem; }
+.booking-gallery-arrow:hover { background: rgb(10 10 9 / 0.85); }
+.booking-gallery-arrow:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 2px; }
+
+.booking-gallery-dots { display: flex; align-items: center; justify-content: center; }
+.booking-gallery-dot { position: relative; width: 1.75rem; height: 2rem; border: 0; background: transparent; cursor: pointer; }
+.booking-gallery-dot::before { position: absolute; top: 50%; left: 50%; width: 0.45rem; height: 0.45rem; border-radius: 999px; background: color-mix(in srgb, var(--color-surface) 38%, transparent); content: ""; transform: translate(-50%, -50%); transition: width 220ms ease, background-color 220ms ease; }
+.booking-gallery-dot[aria-current="true"]::before { width: 1.3rem; background: var(--color-brand-primary); }
+.booking-gallery-dot:hover::before { background: color-mix(in srgb, var(--color-surface) 70%, transparent); }
+.booking-gallery-dot[aria-current="true"]:hover::before { background: var(--color-brand-primary); }
+.booking-gallery-dot:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: -2px; border-radius: 0.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-gallery-arrow,
+  .booking-gallery-dot::before { transition: none; }
+}
