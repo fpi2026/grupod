@@ -1,6 +1,5 @@
 ---
 import Container from '@components/ui/layout/Container.astro';
-import { company, footer as footerData } from '@data';
 import '../../../styles/footer.css';
 import { english, type Locale } from '../../../i18n';
 
@@ -9,26 +8,38 @@ interface Props {
   locale?: Locale;
 }
 
-const { variant = 'original', locale = 'en' } = Astro.props;
-const links = [
-  { label: locale === 'en' ? 'Services' : 'Servicios', href: locale === 'en' ? '/#services' : '/es/#servicios' },
-  { label: locale === 'en' ? 'Projects' : 'Proyectos', href: locale === 'en' ? '/#projects' : '/es/#proyectos' },
-  { label: locale === 'en' ? 'Contact' : 'Contacto', href: locale === 'en' ? '/#contact' : '/es/#contacto' },
-  ...(variant !== 'original' ? [{ label: locale === 'en' ? 'Working together' : 'Colaboración', href: locale === 'en' ? '/#why-us' : '/es/#por-que-nosotros' }, { label: locale === 'en' ? 'Questions and answers' : 'Preguntas y respuestas', href: locale === 'en' ? '/#faq' : '/es/#faq' }] : []),
-];
+const { variant = 'original', locale = 'es' } = Astro.props;
+const homeHref = locale === 'en' ? '/en/' : '/';
 ---
 
 <footer class:list={['footer', `footer--${variant}`]}>
   <Container>
-    {variant !== 'original' && <div class="footer-intro"><p>{locale === 'en' ? english.footer.intro : <>De la idea a un lugar<br />en el que da gusto vivir.</>}</p><a href={locale === 'en' ? '/#contact' : '/es/#contacto'}>{locale === 'en' ? english.footer.cta : 'Hablemos del proyecto'} <span class="arrow-loop--inline" aria-hidden="true"><span class="arrow-loop-out">↗</span><span class="arrow-loop-in">↗</span></span></a></div>}
+    {variant !== 'original' && (
+      <div class="footer-intro">
+        <p>{locale === 'en' ? english.footer.intro : <>Turismo rural<br />Gastronomía y Alojamiento</>}</p>
+      </div>
+    )}
     <div class="footer-inner">
-      <a class="footer-wordmark" href={locale === 'en' ? '/#top' : '/es/#top'} aria-label={locale === 'en' ? english.nav.home : 'FORMA, inicio de la página'}>
-        <img src={company.branding.logoImage} alt="FORMA" width="768" height="146" loading="lazy" decoding="async" />
+      <a class="footer-wordmark" href={`${homeHref}#top`} aria-label={locale === 'en' ? 'Home' : 'Inicio'}>
+        <img src="/assets/placeholders/logo-alpinalimo.avif" alt="Cabañas Alpinas El Limo" width="768" height="146" loading="lazy" decoding="async" />
       </a>
-      <nav aria-label={locale === 'en' ? english.footer.aria : 'Pie de página'}>
-        {links.map((link) => <a href={link.href}>{link.label}</a>)}
-      </nav>
-      <a class="footer-note footer-credit" href={footerData.attribution.href} target="_blank" rel="noopener noreferrer" aria-label={footerData.attribution.label}>{locale === 'en' ? footerData.attribution.prefix : 'Plantilla: '}{footerData.attribution.linkLabel}</a>
+      <p class="footer-note footer-credit">
+        {locale === 'en' ? (
+          <>
+            2026 - Authors &amp; credits:<br />
+            GERARDO JAVIER DIAZ PEREZ – DP20007<br />
+            CRISTIAN DIEGO LEON VALENCIA - LV22015<br />
+            and EDGARDO ALEXANDER PALENCIA ORTIZ - PO23009
+          </>
+        ) : (
+          <>
+            2026 - Autores y créditos:<br />
+            GERARDO JAVIER DIAZ PEREZ – DP20007<br />
+            CRISTIAN DIEGO LEON VALENCIA - LV22015<br />
+            y EDGARDO ALEXANDER PALENCIA ORTIZ - PO23009
+          </>
+        )}
+      </p>
     </div>
   </Container>
 </footer>
