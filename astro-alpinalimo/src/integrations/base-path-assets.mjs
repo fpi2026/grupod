@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url';
 const TEXT_EXTENSIONS = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.svg']);
 // Only URLs that start a value: preceded by a quote, "(", "=", "," or whitespace.
 // "/grupod/assets/..." is never matched because "/assets/" must directly follow that delimiter.
-const PUBLIC_URL = /(["'`(=,\s])\/(assets\/|logo\.svg)/g;
+// "&quot;" / "&#39;" / "&#34;" cover props that Astro serializes into HTML attributes for
+// interactive components (e.g. data-astro-props='{&quot;image&quot;:[0,&quot;/assets/...&quot;]}').
+const PUBLIC_URL = /(["'`(=,\s]|&quot;|&#39;|&#34;)\/(assets\/|logo\.svg)/g;
 // href="/..." and src="/..." in HTML (not protocol-relative "//", not already prefixed).
 const HTML_ROOT_URL = /(\b(?:href|src)=")(\/[^"]*)"/g;
 
