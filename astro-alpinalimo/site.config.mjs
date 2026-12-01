@@ -24,7 +24,7 @@ export const TEMPLATE_CONFIG = {
 };
 
 export const BUILD_SCOPE = {
-  // Publiczne demo obejmuje gotową stronę Formy, bez przykładowych podstron fundamentu.
+  // Publiczne demBASE_URLo obejmuje gotową stronę Formy, bez przykładowych podstron fundamentu.
   pages: ['/', '/privacy-policy', '/es/', '/es/privacy-policy', '/en/', '/en/privacy-policy'],
   forceRemove: ['dev', 'qa'],
   images: true,
