@@ -8,12 +8,21 @@ const configuredBasePath = process.env.PUBLIC_BASE_PATH?.trim();
 
 // Why: a "Deploy to Vercel" clone gets a correct canonical URL without extra setup.
 const vercelSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/`
-  : '';
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/`
+    : '';
 
 export const SITE_URL = configuredSiteUrl || vercelSiteUrl || DEFAULT_SITE_URL;
-export const SITE_BASE_PATH =
-  configuredBasePath || (process.env.NODE_ENV === 'production' ? DEFAULT_BASE_PATH : '/');
+// Why: the code concatenates BASE_URL / SITE_BASE_PATH with relative paths, so the base
+// must always start and end with "/" ("/grupod" -> "/grupod/"). Without it GitHub Pages
+// produced URLs such as "/grupodlogo.svg" and "/grupoden//".
+const normalizeBasePath = (value) => {
+  const trimmed = (value || '/').trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+};
+
+export const SITE_BASE_PATH = normalizeBasePath(
+    configuredBasePath || (process.env.NODE_ENV === 'production' ? DEFAULT_BASE_PATH : '/'),
+);
 export const ACTIVE_TEMPLATE = 'default';
 export const SITE_LOCALE = 'en';
 

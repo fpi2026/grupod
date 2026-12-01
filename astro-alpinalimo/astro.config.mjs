@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import basePathAssets from './src/integrations/base-path-assets.mjs';
 import { SITE_BASE_PATH, SITE_URL } from './site.config.mjs';
 
 export default defineConfig({
@@ -20,6 +21,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
+    basePathAssets(),
     sitemap({
       filter: (page) => !page.includes('/dev/') && !page.includes('/qa/'),
     }),
