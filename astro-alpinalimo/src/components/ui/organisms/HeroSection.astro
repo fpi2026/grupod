@@ -10,8 +10,18 @@ import { english, type Locale } from "../../../i18n";
 interface Props {
   locale?: Locale;
 }
+
 const { locale = "en" } = Astro.props;
 const copy = locale === "en" ? english.hero : hero;
+
+const base = import.meta.env.BASE_URL;
+
+const imagePath = `${base}assets/placeholders/casa-madera.jpg`;
+
+const aboutHref =
+  locale === "en"
+    ? `${base}en/#about-us`
+    : `${base}es/#sobre-nosotros`;
 
 const titleWithoutFinalPeriod = copy.title.replace(/\.$/, "");
 const hasFinalPeriod = copy.title.endsWith(".");
@@ -22,7 +32,7 @@ const hasFinalPeriod = copy.title.endsWith(".");
     <div class="hero-grid">
       <figure class="hero-photo">
         <img
-          src="/assets/placeholders/casa-madera.jpg"
+          src={imagePath}
           sizes="(max-width: 900px) 100vw, 50vw"
           alt=""
           width="1600"
@@ -43,14 +53,16 @@ const hasFinalPeriod = copy.title.endsWith(".");
             {titleWithoutFinalPeriod}
             {hasFinalPeriod && <span class="text-brand-primary">.</span>}
           </Heading>
+
           <Text
             variant="lead"
             class="hero-description text-xl leading-[1.45] tracking-[-0.015em]"
           >
             {copy.description}
           </Text>
+
           <Button
-            href={locale === "en" ? "/en/#about-us" : "/es/#sobre-nosotros"}
+            href={aboutHref}
             variant="primary"
             size="lg"
             class="hero-button"
@@ -85,6 +97,7 @@ const hasFinalPeriod = copy.title.endsWith(".");
               </span>
             </span>
           </Button>
+
           <div class="flex items-center gap-4">
             <Button
               href="https://www.facebook.com/cascada.limo/"
@@ -109,6 +122,7 @@ const hasFinalPeriod = copy.title.endsWith(".");
             >
               <i class="fi fi-brands-whatsapp text-4xl"></i>
             </Button>
+
             <Button
               href="https://mail.google.com/mail/?view=cm&fs=1&to=geoparquelimo@gmail.com&su=Solicitud%20de%20información"
               target="_blank"
