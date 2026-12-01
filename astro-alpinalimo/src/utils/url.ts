@@ -12,10 +12,10 @@ export function formatInternalLink(href: string | null | undefined): string {
 
   // Leave external and special links unchanged.
   if (
-    href.startsWith('http') ||
-    href.startsWith('mailto:') ||
-    href.startsWith('tel:') ||
-    href.startsWith('javascript:')
+      href.startsWith('http') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('javascript:')
   ) {
     return href;
   }
@@ -43,7 +43,18 @@ export function formatInternalLink(href: string | null | undefined): string {
   // Normalize the root path so it does not become //.
   if (formattedBase === '//') formattedBase = '/';
 
-  return formattedBase + suffix;
+  return withBasePath(formattedBase) + suffix;
+}
+
+/**
+ * Prepends the site base path (e.g. "/grupod/" on GitHub Pages) to a root-relative path.
+ * With base "/" it returns the path unchanged; already prefixed paths are left alone.
+ */
+export function withBasePath(pathname: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  if (!base) return pathname;
+  if (pathname === base || pathname.startsWith(`${base}/`)) return pathname;
+  return `${base}${pathname.startsWith('/') ? '' : '/'}${pathname}`;
 }
 
 /**

@@ -27,7 +27,7 @@ concurrency:
 env:
   BUILD_PATH: "astro-alpinalimo" # default value when not using subfolders
   PUBLIC_SITE_URL: "https://fpi2026.github.io"
-  PUBLIC_BASE_PATH: "/grupod"
+  PUBLIC_BASE_PATH: "/grupod/"
   # BUILD_PATH: subfolder
 
 jobs:
@@ -70,9 +70,7 @@ jobs:
         working-directory: ${{ env.BUILD_PATH }}
       - name: Build with Astro
         run: |
-          ${{ steps.detect-package-manager.outputs.runner }} astro build \
-            --site "${{ steps.pages.outputs.origin }}" \
-            --base "${{ steps.pages.outputs.base_path }}"
+          ${{ steps.detect-package-manager.outputs.runner }} astro build
         working-directory: ${{ env.BUILD_PATH }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
