@@ -1,7 +1,7 @@
 // Public demo defaults are safe to keep in the repository and make the preview
 // reproducible without requiring local environment variables.
 const DEFAULT_SITE_URL = 'https://fpi2026.github.io';
-const DEFAULT_BASE_PATH = '/grupod';
+const DEFAULT_BASE_PATH = '/grupod/';
 
 const configuredSiteUrl = process.env.PUBLIC_SITE_URL?.trim();
 const configuredBasePath = process.env.PUBLIC_BASE_PATH?.trim();
